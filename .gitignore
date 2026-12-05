@@ -17,19 +17,19 @@ res/
 test*.java
 Test*.java
 
-w1/percolation/InteractivePercolationVisualizer.java
-w1/percolation/PercolationVisualizer.java
+w01/percolation/InteractivePercolationVisualizer.java
+w01/percolation/PercolationVisualizer.java
 
-w2/Queues/src/YaQueue.java
+w02/Queues/src/YaQueue.java
 
-w5/KDTree/src/*Generator.java
-w5/KDTree/src/*Visualizer.java
+w05/KDTree/src/*Generator.java
+w05/KDTree/src/*Visualizer.java
 
-w8/SeamCarving/src/PrintEnergy.java
-w8/SeamCarving/src/PrintSeams.java
-w8/SeamCarving/src/ResizeDemo.java
-w8/SeamCarving/src/SCUtility.java
-w8/SeamCarving/src/ShowEnergy.java
-w8/SeamCarving/src/ShowSeams.java
+w08/SeamCarving/src/PrintEnergy.java
+w08/SeamCarving/src/PrintSeams.java
+w08/SeamCarving/src/ResizeDemo.java
+w08/SeamCarving/src/SCUtility.java
+w08/SeamCarving/src/ShowEnergy.java
+w08/SeamCarving/src/ShowSeams.java
 
 w10/Boggle/src/BoggleSolver[A-Za-z0-9][A-Za-z0-9]*.java
