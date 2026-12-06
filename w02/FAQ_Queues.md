@@ -1,7 +1,3 @@
-Here is the Markdown conversion of the provided PDF:
-
----
-
 # Programming Assignment 2: FAQ
 
 **QUEUES** | [Spec](./README.md) | FAQ | Project

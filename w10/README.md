@@ -1,7 +1,3 @@
-Here is the GitHub-flavored Markdown conversion of the PDF. Figures (such as the 4×4 Boggle board diagrams and scoring table) are precisely rendered using GitHub-compatible Markdown/monospace diagrams, and standalone images use standard Markdown image placeholders (noting that original image filenames are not embedded in the PDF).
-
----
-
 # Programming Assignment 4: Boggle
 
 **BOGGLE** | Spec | [FAQ](./FAQ_Boggle.md) | Project

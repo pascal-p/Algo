@@ -1,6 +1,6 @@
 # Programming Assignment 3: FAQ
 
-**COLLINEAR POINTS** | Spec | [FAQ](FAQ_Collinear_Points.md) | Project
+**COLLINEAR POINTS** | [Spec](./README.md) | FAQ | Project
 
 ---
 
