@@ -17,19 +17,33 @@ res/
 test*.java
 Test*.java
 
-w01/percolation/InteractivePercolationVisualizer.java
-w01/percolation/PercolationVisualizer.java
+Algo_Part1/*/*
+!Algo_Part1/w01/README.md
+!Algo_Part1/w02/README.md
+!Algo_Part1/w03/README.md
+!Algo_Part1/w04/README.md
+!Algo_Part1/w05/README.md
+!Algo_Part1/w06/README.md
 
-w02/Queues/src/YaQueue.java
+Algo_Part2/*/*
+!Algo_Part2/w07/README.md
+!Algo_Part2/w08/README.md
+!Algo_Part2/w09/README.md
+!Algo_Part2/w10/README.md
+!Algo_Part2/w11/README.md
+!Algo_Part2/w12/README.md
 
-w05/KDTree/src/*Generator.java
-w05/KDTree/src/*Visualizer.java
+Assignments/w01/percolation/InteractivePercolationVisualizer.java
+Assignments/w01/percolation/PercolationVisualizer.java
+Assignments/w02/Queues/src/YaQueue.java
+Assignments/w05/KDTree/src/*Generator.java
+Assignments/w05/KDTree/src/*Visualizer.java
+Assignments/w08/SeamCarving/src/PrintEnergy.java
+Assignments/w08/SeamCarving/src/PrintSeams.java
+Assignments/w08/SeamCarving/src/ResizeDemo.java
+Assignments/w08/SeamCarving/src/SCUtility.java
+Assignments/w08/SeamCarving/src/ShowEnergy.java
+Assignments/w08/SeamCarving/src/ShowSeams.java
+Assignments/w10/Boggle/src/BoggleSolver[A-Za-z0-9][A-Za-z0-9]*.java
 
-w08/SeamCarving/src/PrintEnergy.java
-w08/SeamCarving/src/PrintSeams.java
-w08/SeamCarving/src/ResizeDemo.java
-w08/SeamCarving/src/SCUtility.java
-w08/SeamCarving/src/ShowEnergy.java
-w08/SeamCarving/src/ShowSeams.java
-
-w10/Boggle/src/BoggleSolver[A-Za-z0-9][A-Za-z0-9]*.java
+Samples/
