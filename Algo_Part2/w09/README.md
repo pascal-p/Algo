@@ -3,12 +3,14 @@
 - **Course**: [Algorithms, Part II](../../README.md) — Princeton University (Coursera)
 - **Week**: 3 of 6 (Part II — Overall Week 9)
 - **Topics**: Network Flow (`Ford-Fulkerson`, `Max-Flow Min-Cut Theorem`, `Edmonds-Karp Shortest Augmenting Path`, `Bipartite Matching`) & String Radix Sorts (`Key-Indexed Counting`, `LSD Radix Sort`, `MSD Radix Sort`, `3-Way String Quicksort`, `Suffix Arrays`)
-- **Programming Assignment**: [Baseball Elimination](../../Assignments/w09/) (`Assign -> ../../Assignments/w09/`)
+- **Programming Assignment**: [Baseball Elimination](../../Assignments/w09/README.md)
 - **Final Score**: **100 / 100** (Correctness: `23/23`, Memory: `4/4`, Timing: `1/1` — see `Assign3_Baseball-2020-06-04.png`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
+
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../../Algo_Part1/w01/README.md#asymptotic-notation-reference).
 
 - **Weekly Overview Capture**: `00_Overview.png`
 
@@ -16,14 +18,14 @@
 
 Formulates two dual optimization problems on an edge-capacitated `FlowNetwork` with source $s$ and sink $t$: maximizing net flow from $s$ to $t$ (**Max-Flow**) and finding an $s$-$t$ cut $(A, B)$ of minimum crossing capacity (**Min-Cut**).
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to Max-Flow / Min-Cut**: Capacitated networks, $s$-$t$ cuts, net flow across a cut equals value of flow ($f(A, B) = |f|$), weak duality ($|f| \le \text{cap}(A, B)$) | `01_01a.png`, `01_02.png` |
-| `02.mp4` | `02.txt` | **Ford-Fulkerson Algorithm**: **Residual Network** & **Augmenting Paths** (pushing bottleneck capacity $\Delta$ forward along non-full edges $c_e - f_e > 0$ and backward along non-empty edges $f_e > 0$) | `02_01a.png`, `02_01b.png` |
-| `03.mp4` | `03.txt` | **Max-Flow Min-Cut Theorem**: Equivalent conditions: (i) there exists a cut with $\text{cap}(A, B) = |f|$; (ii) $f$ is a maxflow; (iii) there is no augmenting path in the residual network. Computing the min-cut $A$ as all vertices reachable from $s$ in the final residual network (`inCut(v)`)! | `03_01.png`, `03_02.png` |
-| `04.mp4` | `04.txt` | **Running Time Analysis**: Integrality theorem; choosing augmenting paths: **Edmonds-Karp shortest augmenting path (BFS)** guarantees $\le \frac{1}{2} E V$ augmentations $\implies O(V E^2)$ worst-case time; Fattest path (Dijkstra) gives $O(E^2 \lg E \lg U)$ | `04_01.png` |
-| `05.mp4` | `05.txt` | **Java Implementation**: `FlowEdge(v, w, capacity)` (`residualCapacityTo(vertex)`, `addResidualFlowTo(vertex, delta)`), `FlowNetwork`, and `FordFulkerson` (BFS queue finding shortest augmenting path, tracking `marked[v]` for `inCut(v)`) | `05_01.png` |
-| `06.mp4` | `06.txt` | **Max-Flow Applications**: Maximum Bipartite Matching, Hall's Marriage Theorem via min-cut, **Baseball Elimination**, image segmentation | `06_01a.png`, `06_02.png`, `2020-06-02 Interview Questions Maximum Flow.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to Max-Flow / Min-Cut**: Capacitated networks, $s$-$t$ cuts, net flow across a cut equals value of flow ($f(A, B) = \lvert f \rvert$), weak duality ($\lvert f \rvert \le \text{cap}(A, B)$) | `01_01a.png`<br>`01_02.png` |
+| `02.mp4` | **Ford-Fulkerson Algorithm**: **Residual Network** & **Augmenting Paths** (pushing bottleneck capacity $\Delta$ forward along non-full edges $c_e - f_e > 0$ and backward along non-empty edges $f_e > 0$) | `02_01a.png`<br>`02_01b.png` |
+| `03.mp4` | **Max-Flow Min-Cut Theorem**: Equivalent conditions: (i) there exists a cut with $\text{cap}(A, B) = \lvert f \rvert$; (ii) $f$ is a maxflow; (iii) there is no augmenting path in the residual network. Computing the min-cut $A$ as all vertices reachable from $s$ in the final residual network (`inCut(v)`)! | `03_01.png`<br>`03_02.png` |
+| `04.mp4` | **Running Time Analysis**: Integrality theorem; choosing augmenting paths: **Edmonds-Karp shortest augmenting path (BFS)** guarantees $\le \frac{1}{2} E V$ augmentations $\implies O(V E^2)$ worst-case time; Fattest path (Dijkstra) gives $O(E^2 \lg E \lg U)$ | `04_01.png` |
+| `05.mp4` | **Java Implementation**: `FlowEdge(v, w, capacity)` (`residualCapacityTo(vertex)`, `addResidualFlowTo(vertex, delta)`), `FlowNetwork`, and `FordFulkerson` (BFS queue finding shortest augmenting path, tracking `marked[v]` for `inCut(v)`) | `05_01.png` |
+| `06.mp4` | **Max-Flow Applications**: Maximum Bipartite Matching, Hall's Marriage Theorem via min-cut, **Baseball Elimination**, image segmentation | `06_01a.png`<br>`06_02.png`<br>`Interview...png` |
 
 ---
 
@@ -31,14 +33,14 @@ Formulates two dual optimization problems on an edge-capacitated `FlowNetwork` w
 
 Breaks the $\Omega(N \lg N)$ comparison-sorting lower bound by exploiting the finite alphabet $R$ of string/integer keys.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Strings in Java**: `char` (16-bit UTF-16), immutability of `String`, $O(N)$ `substring()` copy in Java 7+ vs. $O(1)$ view in Java 6, alphabets (`R = 256` extended ASCII, `R = 65536` Unicode) | `01_01.png`, `01_02.png` |
-| `02.mp4` | `02.txt` | **Key-Indexed Counting**: 4-step **stable** linear-time $\Theta(N + R)$ sort for small integer keys $0 \dots R-1$ using `count[R + 1]` offset accumulation (`count[a[i] + 1]++` $\rightarrow$ prefix sums $\rightarrow$ distribute `aux[count[a[i]]++] = a[i]`) | `02_01.png` |
-| `03.mp4` | `03.txt` | **LSD (Least-Significant-Digit-First) String Sort**: Stable key-indexed counting from right to left ($d = W - 1 \dots 0$) on fixed-length strings of width $W$ in **$\Theta(W (N + R))$ time** | `03_01.png`, `03_02.png` |
-| `04.mp4` | `04.txt` | **MSD (Most-Significant-Digit-First) String Sort**: Left-to-right recursive partitioning on $d$-th character (`charAt(s, d)` returning `-1` at end-of-string) for variable-length strings; `count[R + 2]` array allocation pitfall & Insertion Sort cutoff for small subarrays | `04_01.png` |
-| `05.mp4` | `05.txt` | **3-Way String Quicksort (Sedgewick & Bentley)**: 3-way partitioning (`<`, `==`, `>`) on the $d$-th character! Avoids MSD's $O(R)$ array allocations, works in place, adapts to long common prefixes, and uses $\sim 2 N \ln N$ character compares on average *(used directly in Week 5's `CircularSuffixArray`!)* | `05_01.png` |
-| `06.mp4` | `06.txt` | **Suffix Arrays**: Sorting all $N$ suffixes of a string for longest repeated substring (`LRS`) and keyword-in-context (`KWIC`) indexing; Manber-Myers $O(N \lg N)$ phase doubling | `06_01.png`, `06_02.png`, `2020-06-02 Interview Questions Radix Sorts.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Strings in Java**: `char` (16-bit UTF-16), immutability of `String`, $O(N)$ `substring()` copy in Java 7+ vs. $O(1)$ view in Java 6, alphabets (`R = 256` extended ASCII, `R = 65536` Unicode) | `01_01.png`<br>`01_02.png` |
+| `02.mp4` | **Key-Indexed Counting**: 4-step **stable** linear-time $\Theta(N + R)$ sort for small integer keys $0 \dots R-1$ using `count[R + 1]` offset accumulation (`count[a[i] + 1]++` → prefix sums → distribute `aux[count[a[i]]++] = a[i]`) | `02_01.png` |
+| `03.mp4` | **LSD (Least-Significant-Digit-First) String Sort**: Stable key-indexed counting from right to left ($d = W - 1 \dots 0$) on fixed-length strings of width $W$ in $\Theta(W(N + R))$ **time** | `03_01.png`<br>`03_02.png` |
+| `04.mp4` | **MSD (Most-Significant-Digit-First) String Sort**: Left-to-right recursive partitioning on $d$-th character (`charAt(s, d)` returning `-1` at end-of-string) for variable-length strings; `count[R + 2]` array allocation pitfall & Insertion Sort cutoff for small subarrays | `04_01.png` |
+| `05.mp4` | **3-Way String Quicksort (Sedgewick & Bentley)**: 3-way partitioning (`<`, `==`, `>`) on the $d$-th character! Avoids MSD's $O(R)$ array allocations, works in place, adapts to long common prefixes, and uses $\sim 2 N \ln N$ character compares on average *(used directly in Week 5's `CircularSuffixArray`!)* | `05_01.png` |
+| `06.mp4` | **Suffix Arrays**: Sorting all $N$ suffixes of a string for longest repeated substring (`LRS`) and keyword-in-context (`KWIC`) indexing; Manber-Myers $O(N \lg N)$ phase doubling | `06_01.png`<br>`06_02.png`<br>`Interview...png` |
 
 #### String Sorting Algorithms Comparison
 
@@ -65,7 +67,7 @@ Breaks the $\Omega(N \lg N)$ comparison-sorting lower bound by exploiting the fi
 
 ## 2. Programming Assignment: Baseball Elimination
 
-- **Assignment Directory**: [../../Assignments/w09/](../../Assignments/w09/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w09/](../../Assignments/w09/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w09/README.md) | [FAQ_Baseball_Elimination.md](../../Assignments/w09/FAQ_Baseball_Elimination.md)
 - **Starter Archive**: `baseball.zip`
 
@@ -81,8 +83,8 @@ $$\frac{\sum_{i \in R} w_i + \sum_{i, j \in R, i < j} g_{ij}}{|R|} > w_x + r_x$$
      - Edge $s \to (i, j)$ with capacity $g_{ij}$ (total source capacity $G = \sum_{i < j \ne x} g_{ij}$).
      - Edges $(i, j) \to i$ and $(i, j) \to j$ with capacity $+\infty$.
      - Edge $i \to t$ with capacity $w_x + r_x - w_i \ge 0$.
-   - Team $x$ is eliminated **iff** the max-flow value $|f^*| < G$.
-   - Moreover, if eliminated, the set of team vertices $i$ on the source side of the minimum $s$-$t$ cut (`ff.inCut(v) == true`) forms a valid **certificate of elimination $R$**!
+   - Team $x$ is eliminated **iff** the max-flow value $|f^{\ast}| < G$.
+   - Moreover, if eliminated, the set of team vertices $i$ on the source side of the minimum $s$-$t$ cut (`ff.inCut(v) == true`) forms a valid **certificate of elimination** $R$!
 
 ---
 

@@ -3,26 +3,28 @@
 - **Course**: [Algorithms, Part II](../../README.md) — Princeton University (Coursera)
 - **Week**: 5 of 6 (Part II — Overall Week 11)
 - **Topics**: Regular Expressions (`Pattern Matching`, `Nondeterministic Finite Automata (NFA)`, `Thompson's Construction`, `Digraph Reachability Simulation`) & Data Compression (`Run-Length Encoding`, `Huffman Prefix-Free Codes`, `LZW Compression`, `Burrows-Wheeler Transform`)
-- **Programming Assignment**: [Burrows-Wheeler](../../Assignments/w11/) (`Assign -> ../../Assignments/w11/`)
+- **Programming Assignment**: [Burrows-Wheeler](../../Assignments/w11/README.md)
 - **Final Score**: **100 / 100** (Correctness: `70/70`, Memory: `10/10`, Timing: `163/163` — see `2020-06-17 Burrows–Wheeler Assignment.png`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../../Algo_Part1/w01/README.md#asymptotic-notation-reference).
+
 - **Weekly Overview Capture**: `00_Overview.png`
 
 ### 1.1 Module 01 — Regular Expressions (`01 - Regular Expressions/`)
 
-Solves the general regular expression pattern-matching problem in **$O(M N)$ worst-case time** (avoiding exponential backtracking in regex engines!) by compiling an $M$-character regex into a **Nondeterministic Finite Automaton (NFA)** and simulating it via `DirectedDFS` reachability.
+Solves the general regular expression pattern-matching problem in $O(M N)$ **worst-case time** (avoiding exponential backtracking in regex engines!) by compiling an $M$-character regex into a **Nondeterministic Finite Automaton (NFA)** and simulating it via `DirectedDFS` reachability.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Regular Expressions**: Fundamental operations: **concatenation** (`AB`), **closure** (`A*`), **alternation / or** (`A|B`), and parentheses; shorthand syntax (`.`, `[A-Z]`, `+`, `?`, `{k}`); why Java/Perl/Python backreference regex engines can suffer $O(2^M)$ ReDoS exponential blowup | `01_01.png` |
-| `02.mp4` | `02.txt` | **REs and NFAs**: Kleene's Theorem (duality between regular expressions and finite-state automata); black **match transitions** (consume character `re[i]` advancing to `i + 1`) vs. red **$\epsilon$-transitions** (change state without consuming text) | `02_01a.png`, `02_01b.png` |
-| `03.mp4` | `03.txt` | **NFA Simulation**: Represent $\epsilon$-transitions as a `Digraph G` on states $0 \dots M$; maintain set of all active states reachable via multi-source `DirectedDFS` ($O(M)$ per text character $\implies O(M N)$ total time for $N$-character text!) | `03_01a.png`, `03_02.png` |
-| `04.mp4` | `04.txt` | **NFA Construction (Thompson's Algorithm)**: Build the $\epsilon$-transition `Digraph` in $\Theta(M)$ time and space using a pushdown `Stack<Integer>` of operator indices (`(` and `|`) | `04_01.png` |
-| `05.mp4` | `05.txt` | **Regular Expression Applications**: `GREP` (Generalized Regular Expression Parser), lexical analysis (`lex`), compiler design, computational biology, Constitutional legality of NFA source code | `05_01.png`, `2020-06-14 Interview Questions Regular Expressions.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Regular Expressions**: Fundamental operations: **concatenation** (`AB`), **closure** (`A*`), **alternation / or** (`A\|B`), and parentheses; shorthand syntax (`.`, `[A-Z]`, `+`, `?`, `{k}`); why Java/Perl/Python backreference regex engines can suffer $O(2^M)$ ReDoS exponential blowup | `01_01.png` |
+| `02.mp4` | **REs and NFAs**: Kleene's Theorem (duality between regular expressions and finite-state automata); black **match transitions** (consume character `re[i]` advancing to `i + 1`) vs. red $\epsilon$-**transitions** (change state without consuming text) | `02_01a.png`<br>`02_01b.png` |
+| `03.mp4` | **NFA Simulation**: Represent $\epsilon$-transitions as a `Digraph G` on states $0 \dots M$; maintain set of all active states reachable via multi-source `DirectedDFS` ($O(M)$ per text character $\implies O(M N)$ total time for $N$-character text!) | `03_01a.png`<br>`03_02.png` |
+| `04.mp4` | **NFA Construction (Thompson's Algorithm)**: Build the $\epsilon$-transition `Digraph` in $\Theta(M)$ time and space using a pushdown `Stack<Integer>` of operator indices (`(` and `\|`) | `04_01.png` |
+| `05.mp4` | **Regular Expression Applications**: `GREP` (Generalized Regular Expression Parser), lexical analysis (`lex`), compiler design, computational biology, Constitutional legality of NFA source code | `05_01.png`<br>`Interview...png` |
 
 ---
 
@@ -30,12 +32,12 @@ Solves the general regular expression pattern-matching problem in **$O(M N)$ wor
 
 Studies lossless data compression models: static vs. dynamic vs. adaptive models, Run-Length Encoding, Huffman coding, and LZW coding.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to Data Compression**: Lossless vs. lossy compression; compression ratio $C(B) / |B|$; binary I/O streams (`BinaryStdIn`, `BinaryStdOut`, `BinaryDump`, `HexDump`, `PictureDump`); **Universal Compression Impossibility Proof** (counting argument / Pigeonhole Principle: no algorithm can compress every bitstring!) | `01_01a.png`, `01_01b.png` |
-| `02.mp4` | `02.txt` | **Run-Length Encoding (RLE)**: Alternating counts of 0s and 1s (8-bit counts $0 \dots 255$, inserting a 0-length run when a run exceeds 255); fax machines (ITU-T T.4) and bitmap compression | `02_01.png` |
-| `03.mp4` | `03.txt` | **Huffman Compression**: Variable-length **prefix-free codes** represented as a binary trie (characters only at leaves); **Shannon-Fano** (not optimal) vs. **Huffman's Greedy Bottom-Up Trie Construction** via `MinPQ<Node>` (repeatedly merging the two lowest-frequency subtries in $O(N + R \log R)$ time); preorder bit-stream serialization of the trie (`0` for internal node, `1` + 8-bit char for leaf) | `03_01a.png`, `03_01b.png`, `03_02.png` |
-| `04.mp4` | `04.txt` | **Lempel-Ziv-Welch (LZW) Compression**: Fixed-width codewords ($W = 12$ bits $\implies 4096$ entries) for variable-length substrings; adaptive symbol table built on the fly without transmitting the table: **Compression** uses `TST<Integer>` (`longestPrefixOf`), **Expansion** uses `String[4096]` (handling the tricky `c + s + c` lookahead corner case `val = val + val.charAt(0)`) | `04_01.png`, `2020-06-14 Interview Questions Data Compression.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to Data Compression**: Lossless vs. lossy compression; compression ratio $C(B) / \lvert B \rvert$; binary I/O streams (`BinaryStdIn`, `BinaryStdOut`, `BinaryDump`, `HexDump`, `PictureDump`); **Universal Compression Impossibility Proof** (counting argument / Pigeonhole Principle: no algorithm can compress every bitstring!) | `01_01a.png`<br>`01_01b.png` |
+| `02.mp4` | **Run-Length Encoding (RLE)**: Alternating counts of 0s and 1s (8-bit counts $0 \dots 255$, inserting a 0-length run when a run exceeds 255); fax machines (ITU-T T.4) and bitmap compression | `02_01.png` |
+| `03.mp4` | **Huffman Compression**: Variable-length **prefix-free codes** represented as a binary trie (characters only at leaves); **Shannon-Fano** (not optimal) vs. **Huffman's Greedy Bottom-Up Trie Construction** via `MinPQ<Node>` (repeatedly merging the two lowest-frequency subtries in $O(N + R \log R)$ time); preorder bit-stream serialization of the trie (`0` for internal node, `1` + 8-bit char for leaf) | `03_01a.png`<br>`03_01b.png`<br>`03_02.png` |
+| `04.mp4` | **Lempel-Ziv-Welch (LZW) Compression**: Fixed-width codewords ($W = 12$ bits $\implies 4096$ entries) for variable-length substrings; adaptive symbol table built on the fly without transmitting the table: **Compression** uses `TST<Integer>` (`longestPrefixOf`), **Expansion** uses `String[4096]` (handling the tricky `c + s + c` lookahead corner case `val = val + val.charAt(0)`) | `04_01.png`<br>`Interview...png` |
 
 ---
 
@@ -52,7 +54,7 @@ Studies lossless data compression models: static vs. dynamic vs. adaptive models
 
 ## 2. Programming Assignment: Burrows-Wheeler Data Compression
 
-- **Assignment Directory**: [../../Assignments/w11/](../../Assignments/w11/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w11/](../../Assignments/w11/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w11/README.md) | [FAQ_Burrows-Wheeler.md](../../Assignments/w11/FAQ_Burrows-Wheeler.md)
 - **Starter Archive**: `burrows.zip`
 
@@ -68,7 +70,7 @@ $$\text{Compressed} \xrightarrow{\text{Huffman (+)}} \text{MTF} \xrightarrow{\te
    - `index(int i)` returns the original starting offset of the $i$-th sorted suffix.
 2. **`BurrowsWheeler`**:
    - **`transform()` (`-`)**: Reads string $s$ from `BinaryStdIn`, outputs the 32-bit integer `first` (the row index where the original string $s$ appears in the sorted circular suffixes, i.e., `csa.index(first) == 0`), followed by the $n$ characters of the **last column `t[]`** of the sorted suffixes (`t[i] = s.charAt((csa.index(i) + n - 1) % n)`). Grouping identical contexts together causes equal characters to cluster into long runs in `t[]`!
-   - **`inverseTransform()` (`+`)**: Reads `first` and `t[]`, and reconstructs the original string $s$ in **$\Theta(n + R)$ linear time**:
+   - **`inverseTransform()` (`+`)**: Reads `first` and `t[]`, and reconstructs the original string $s$ in $\Theta(n + R)$ **linear time**:
      - The first column of the sorted suffixes is simply `t[]` sorted (`sortedT[]`).
      - Key-indexed counting (`R = 256`) simultaneously sorts `t[]` into `sortedT[]` AND populates `next[jx] = ix` in a single pass!
      - Starting at `ix = first`, outputs `sortedT[ix]` and advances `ix = next[ix]` $n$ times.
@@ -111,7 +113,7 @@ $$\text{Compressed} \xrightarrow{\text{Huffman (+)}} \text{MTF} \xrightarrow{\te
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (4,976 lines) and git commits (`c30bd24` $\rightarrow$ `d0cdaaa`) document the progression from **86% $\rightarrow$ 99% $\rightarrow$ 100%**:
+Your `notes.org` (4,976 lines) and git commits (`c30bd24` → `d0cdaaa`) document the progression from **86%** → **99%** → **100%**:
 
 - **Linear-Time `next[]` Construction via Key-Indexed Counting (`86%` $\rightarrow$ `99%`)**:
   - Initially, building `next[]` without exploiting the **stability** of Key-Indexed Counting failed timing and binary file tests. Realizing that in Key-Indexed Counting, the $k$-th occurrence of character `c` in `t[]` (at index `ix`) is placed at index `jx = count[t[ix]]++` in `sortedT[]` means `next[jx] = ix` is computed **for free inside the distribution loop** in $\Theta(n + R)$ time!
@@ -128,4 +130,4 @@ Your `notes.org` (4,976 lines) and git commits (`c30bd24` $\rightarrow$ `d0cdaaa
 2. **Stack-Allocated `[u8; 256]` for `MoveToFront`**:
    - Replace Java's heap-allocated `LinkedList<Character>` (which allocates a 24-byte node on every single byte read!) with a stack-allocated `[u8; 256]` array in Rust, using `memchr` / slice position + `copy_within(0..ix, 1)` to shift the prefix in a single L1-cache-resident SIMD register move!
 3. **Golden File Verification**:
-   - `Algo_Assign/w11/Burrows-Wheeler/res/` includes `abra.txt`, `abra.txt.bwt`, `abra.txt.mtf`, and `abra.txt.bwt.mtf.huf`—allowing your Rust unit tests to verify each stage (`BWT`, `MTF`, `Huffman`) byte-for-byte against Princeton's golden binary files!
+   - `Assignments/w11/Burrows-Wheeler/res/` includes `abra.txt`, `abra.txt.bwt`, `abra.txt.mtf`, and `abra.txt.bwt.mtf.huf`—allowing your Rust unit tests to verify each stage (`BWT`, `MTF`, `Huffman`) byte-for-byte against Princeton's golden binary files!

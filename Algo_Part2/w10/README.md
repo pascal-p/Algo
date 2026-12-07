@@ -3,12 +3,14 @@
 - **Course**: [Algorithms, Part II](../../README.md) — Princeton University (Coursera)
 - **Week**: 4 of 6 (Part II — Overall Week 10)
 - **Topics**: String Symbol Tables (`R-Way Tries`, `Ternary Search Tries (TST)`, `Prefix / Wildcard / Longest-Prefix Operations`) & Substring Search (`Brute Force`, `Knuth-Morris-Pratt DFA`, `Boyer-Moore`, `Rabin-Karp Monte Carlo & Las Vegas Rolling Hash`)
-- **Programming Assignment**: [Boggle](../../Assignments/w10/) (`Assign -> ../../Assignments/w10/`)
+- **Programming Assignment**: [Boggle](../../Assignments/w10/README.md)
 - **Final Score**: **100 / 100** (Correctness: `13/13`, Memory: `3/3`, Timing: `9/9` — see `2020-06-13 Assign Boggle.png`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
+
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../../Algo_Part1/w01/README.md#asymptotic-notation-reference).
 
 - **Weekly Overview Capture**: `00_Overview.png`
 
@@ -16,11 +18,11 @@
 
 Achieves string symbol-table searches faster than hashing or balanced BSTs by examining one character at a time without hashing or comparing full strings.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **R-Way Tries (`TrieST`)**: Characters stored implicitly in array indices `next[R]` (`Node` holds `Value val` and `Node[] next = new Node[R]`); search hit takes $L$ steps, search miss takes $\log_R N$ steps ($\sim 1\text{--}2$ char examinations!); lazy null-link pruning on deletion; memory cost $(8R + 56)N$ bytes becomes prohibitive for large alphabets $R$ | `01_01.png` |
-| `02.mp4` | `02.txt` | **Ternary Search Tries (`TST`)**: Each node stores character `c`, value `val`, and **3 links** (`left` $< c$, `mid` $== c$, `right` $> c$); corresponds to a 3-way BST representation of an R-way trie; uses only $48N$ bytes (independent of $R$!) with $\sim \ln N$ character compares; hybrid $R^2$-way root + TST | `02_01a.png`, `02_01b.png` |
-| `03.mp4` | `03.txt` | **Character-Based Operations**: Prefix match `keysWithPrefix(pre)` (autocomplete), wildcard match `keysThatMatch("c.t")`, longest prefix match `longestPrefixOf(s)` (IP routing tables), Patricia tries (radix trees) & suffix trees | `03_01.png`, `2020-06-05 Interview Questions Tries.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **R-Way Tries (`TrieST`)**: Characters stored implicitly in array indices `next[R]` (`Node` holds `Value val` and `Node[] next = new Node[R]`); search hit takes $L$ steps, search miss takes $\log_R N$ steps ($\sim 1\text{–}2$ char examinations!); lazy null-link pruning on deletion; memory cost $(8R + 56)N$ bytes becomes prohibitive for large alphabets $R$ | `01_01.png` |
+| `02.mp4` | **Ternary Search Tries (`TST`)**: Each node stores character `c`, value `val`, and **3 links** (`left` $< c$, `mid` $== c$, `right` $> c$); corresponds to a 3-way BST representation of an R-way trie; uses only $48N$ bytes (independent of $R$!) with $\sim \ln N$ character compares; hybrid $R^2$-way root + TST | `02_01a.png`<br>`02_01b.png` |
+| `03.mp4` | **Character-Based Operations**: Prefix match `keysWithPrefix(pre)` (autocomplete), wildcard match `keysThatMatch("c.t")`, longest prefix match `longestPrefixOf(s)` (IP routing tables), Patricia tries (radix trees) & suffix trees | `03_01.png`<br>`Interview...png` |
 
 ---
 
@@ -28,13 +30,13 @@ Achieves string symbol-table searches faster than hashing or balanced BSTs by ex
 
 Given text of length $N$ and pattern of length $M$ ($M \ll N$), finds the first occurrence of the pattern in the text.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to Substring Search**: Screen scraping, packet inspection, genome analysis | `01_01.png` |
-| `02.mp4` | `02.txt` | **Brute-Force Substring Search**: $\sim N$ char compares typical, but $M N$ worst case on repetitive patterns (`AAAAA...B`); explicit backup (`i -= j; j = 0`) vs. unbuffered stream problem | `02_01.png` |
-| `03.mp4` | `03.txt` | **Knuth-Morris-Pratt (KMP)**: Deterministic Finite Automaton `dfa[R][M]` avoiding any text backup (`j = dfa[txt.charAt(i)][j]`) in **exact $N$ text character accesses**; constructing `dfa` in $\Theta(R M)$ time by simulating the DFA on `pat[1..j-1]` using shadow state `X = dfa[pat.charAt(j)][X]` | `03_01a.png`, `03_02a.png`, `03_03.png` |
-| `04.mp4` | `04.txt` | **Boyer-Moore (Mismatched Character Heuristic)**: Scan pattern right-to-left ($j = M - 1 \dots 0$) and jump right by `skip = Math.max(1, j - right[txt.charAt(i + j)])` using rightmost occurrence table `right[R]`; **sublinear $\sim N / M$ typical compares** ($M N$ worst case without Galil rule) | `04_01.png` |
-| `05.mp4` | `05.txt` | **Rabin-Karp Fingerprint Search**: Modular rolling Horner hash $x_{i+1} = (x_i - t_i R^{M-1}) R + t_{i+M} \pmod Q$ in $O(1)$ per shift; **Monte Carlo** ($O(N)$ guaranteed time, $1/Q$ false-positive probability) vs. **Las Vegas** (verify character match on hash hit) | `05_01.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to Substring Search**: Screen scraping, packet inspection, genome analysis | `01_01.png` |
+| `02.mp4` | **Brute-Force Substring Search**: $\sim N$ char compares typical, but $M N$ worst case on repetitive patterns (`AAAAA...B`); explicit backup (`i -= j; j = 0`) vs. unbuffered stream problem | `02_01.png` |
+| `03.mp4` | **Knuth-Morris-Pratt (KMP)**: Deterministic Finite Automaton `dfa[R][M]` avoiding any text backup (`j = dfa[txt.charAt(i)][j]`) in **exact** $N$ **text character accesses**; constructing `dfa` in $\Theta(R M)$ time by simulating the DFA on `pat[1..j-1]` using shadow state `X = dfa[pat.charAt(j)][X]` | `03_01a.png`<br>`03_02a.png`<br>`03_03.png` |
+| `04.mp4` | **Boyer-Moore (Mismatched Character Heuristic)**: Scan pattern right-to-left ($j = M - 1 \dots 0$) and jump right by `skip = Math.max(1, j - right[txt.charAt(i + j)])` using rightmost occurrence table `right[R]`; **sublinear** $\sim N / M$ **typical compares** ($M N$ worst case without Galil rule) | `04_01.png` |
+| `05.mp4` | **Rabin-Karp Fingerprint Search**: Modular rolling Horner hash $x_{i+1} = (x_i - t_i R^{M-1}) R + t_{i+M} \pmod Q$ in $O(1)$ per shift; **Monte Carlo** ($O(N)$ guaranteed time, $1/Q$ false-positive probability) vs. **Las Vegas** (verify character match on hash hit) | `05_01.png` |
 
 #### Substring Search Algorithms Summary
 
@@ -59,7 +61,7 @@ Given text of length $N$ and pattern of length $M$ ($M \ll N$), finds the first 
 
 ## 2. Programming Assignment: Boggle
 
-- **Assignment Directory**: [../../Assignments/w10/](../../Assignments/w10/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w10/](../../Assignments/w10/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w10/README.md) | [FAQ_Boggle.md](../../Assignments/w10/FAQ_Boggle.md)
 - **Starter Archive**: `boggle.zip`
 
@@ -116,7 +118,7 @@ public class BoggleSolver {
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (2,177 lines) documents the progression from **31% $\rightarrow$ 93% $\rightarrow$ 100%** (see also `2020-06-12 Assign Boggle.png` and `2020-06-13 Assign Boggle.png`):
+Your `notes.org` (2,177 lines) documents the progression from **31%** → **93%** → **100%** (see also `2020-06-12 Assign Boggle.png` and `2020-06-13 Assign Boggle.png`):
 
 - **Handling the `'Qu'` Backtracking Edge Case (`31%` $\rightarrow$ `93%`)**:
   - When a `'Q'` tile is visited, two characters (`'Q'` and `'U'`) are appended to `StringBuilder prefix`. On backtracking from a `'Q'` neighbor, popping only 1 character left a dangling `'Q'` in `prefix`! Checking `if (prefix.charAt(prefix.length() - 1) == 'Q') prefix.deleteCharAt(prefix.length() - 1);` fixed `'Qu'` backtracking (`board-q.txt` $\rightarrow 84$ words, `13/13` correctness).
@@ -127,11 +129,11 @@ Your `notes.org` (2,177 lines) documents the progression from **31% $\rightarrow
 
 ## 5. Rust (`std`) Re-Implementation Blueprint
 
-1. **Passing the Trie Node Index Directly in `dfs` ($O(1)$ Step vs. $O(L)$ Prefix Lookup)**:
+1. **Passing the Trie Node Index Directly in `dfs`** ($O(1)$ Step vs. $O(L)$ Prefix Lookup):
    - In `BoggleSolver.java`, `trieSet.get(pre)` walks the trie from `root` down to depth $L$ at every DFS step and calls `prefix.toString()`.
    - In Rust, store the 26-way Trie in a flat arena `nodes: Vec<TrieNode>` where `TrieNode { next: [u32; 26], word_id: Option<u32> }` (`0` = null link, `word_id` = index into the dictionary `Vec<String>`!).
    - Pass `trie_node_idx: u32` directly as a parameter to `dfs(pos: usize, trie_node_idx: u32, ...)`:
-     - Moving to neighbor `npos` with letter `c` simply advances `next_node = nodes[trie_node_idx].next[c]` in **$O(1)$ time** (2 array lookups for `'Q'` $\rightarrow$ `'U'`)!
+     - Moving to neighbor `npos` with letter `c` simply advances `next_node = nodes[trie_node_idx].next[c]` in $O(1)$ **time** (2 array lookups for `'Q'` → `'U'`)!
      - If `next_node == 0`, prune immediately **before** even recursing!
      - If `let Some(wid) = nodes[next_node].word_id`, mark `found[wid] = true` in a bitset/vec without allocating any `String` or hashing during DFS!
    - This flat-arena + `word_id` design in Rust is $10\times$ faster than the Java reference solution and uses zero heap allocations during `get_all_valid_words`.

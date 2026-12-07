@@ -3,12 +3,14 @@
 - **Course**: [Algorithms, Part II](../../README.md) — Princeton University (Coursera)
 - **Week**: 1 of 6 (Part II — Overall Week 7)
 - **Topics**: Graph Theory & Traversals (`Undirected Graphs`, `Depth-First Search`, `Breadth-First Search`, `Connected Components`, `Bipartite / Cycle Detection`, `Directed Graphs`, `Topological Sort`, `Kosaraju-Sharir Strongly Connected Components`)
-- **Programming Assignment**: [WordNet](../../Assignments/w07/) (`Assign -> ../../Assignments/w07/`)
+- **Programming Assignment**: [WordNet](../../Assignments/w07/README.md)
 - **Final Score**: **100 / 100** (Correctness: `36/36`, Memory: `4/4`, Timing: `27/27` — see `Assign1_WordNet_2020-05-26.png`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
+
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../../Algo_Part1/w01/README.md#asymptotic-notation-reference).
 
 ### 1.1 Module 01 — Course Introduction (`01 - Intro/`)
 
@@ -21,14 +23,14 @@
 
 Introduces the graph data type (`Graph`), representations (adjacency matrix vs. adjacency lists), DFS, BFS, and connected components.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to Graphs**: Terminology (path, cycle, Euler tour, Hamilton tour, connectivity, biconnectivity, planarity, graph isomorphism) | `01_01.png` |
-| `02.mp4` | `02.txt` | **Graph API & Representations**: Adjacency-lists representation (`Bag<Integer>[] adj`) uses $\Theta(V + E)$ space and $\Theta(1)$ edge addition, outperforming $\Theta(V^2)$ adjacency matrices on sparse real-world graphs; decoupling `Graph` data type from graph-processing clients | `02_01.png` |
-| `03.mp4` | `03.txt` | **Depth-First Search (DFS)**: Trémaux maze exploration; recursive marking `marked[v]` and parent-link tree `edgeTo[w] = v` in $\Theta(V + E)$ time | `03_01.png` |
-| `04.mp4` | `04.txt` | **Breadth-First Search (BFS)**: FIFO `Queue` traversal visiting vertices in increasing distance (`distTo[v]`) from source $s$; computes **shortest paths** (fewest edges) in $\Theta(V + E)$ time; Kevin Bacon / Erdős numbers | `04_01.png` |
-| `05.mp4` | `05.txt` | **Connected Components (`CC`)**: Preprocessing a static graph in $\Theta(V + E)$ time via DFS to assign `id[v]` component identifiers for $O(1)$ `connected(v, w)` queries (vs. Union-Find for dynamic edge streams) | `05_01.png` |
-| `06.mp4` | `06.txt` | **Graph Challenges**: Cycle detection via DFS, Two-colorability (Bipartite graph check via DFS), Seven Bridges of Königsberg (Eulerian tour iff connected and all vertices have even degree) | `06_01.png`, `Interview Questions - Undirected Graphs.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to Graphs**: Terminology (path, cycle, Euler tour, Hamilton tour, connectivity, biconnectivity, planarity, graph isomorphism) | `01_01.png` |
+| `02.mp4` | **Graph API & Representations**: Adjacency-lists representation (`Bag<Integer>[] adj`) uses $\Theta(V + E)$ space and $\Theta(1)$ edge addition, outperforming $\Theta(V^2)$ adjacency matrices on sparse real-world graphs; decoupling `Graph` data type from graph-processing clients | `02_01.png` |
+| `03.mp4` | **Depth-First Search (DFS)**: Trémaux maze exploration; recursive marking `marked[v]` and parent-link tree `edgeTo[w] = v` in $\Theta(V + E)$ time | `03_01.png` |
+| `04.mp4` | **Breadth-First Search (BFS)**: FIFO `Queue` traversal visiting vertices in increasing distance (`distTo[v]`) from source $s$; computes **shortest paths** (fewest edges) in $\Theta(V + E)$ time; Kevin Bacon / Erdős numbers | `04_01.png` |
+| `05.mp4` | **Connected Components (`CC`)**: Preprocessing a static graph in $\Theta(V + E)$ time via DFS to assign `id[v]` component identifiers for $O(1)$ `connected(v, w)` queries (vs. Union-Find for dynamic edge streams) | `05_01.png` |
+| `06.mp4` | **Graph Challenges**: Cycle detection via DFS, Two-colorability (Bipartite graph check via DFS), Seven Bridges of Königsberg (Eulerian tour iff connected and all vertices have even degree) | `06_01.png`<br>`Interview...png` |
 
 ---
 
@@ -36,13 +38,13 @@ Introduces the graph data type (`Graph`), representations (adjacency matrix vs. 
 
 Extends graph traversal to directed graphs (`Digraph`), directed acyclic graphs (DAGs), topological sorting, and strong connectivity.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to Digraphs**: Indegree, outdegree, directed paths/cycles; applications (road networks, food webs, control-flow graphs, dependency resolution, WordNet) | `01_01.png` |
-| `02.mp4` | `02.txt` | **Digraph API**: `Digraph(int V)`, `addEdge(v, w)`, `adj(v)`, `reverse()` | `02_01.png` |
-| `03.mp4` | `03.txt` | **Digraph Search**: Reachability via Directed DFS (mark-and-sweep garbage collection, program control-flow analysis) & **Multi-Source Shortest Paths via Directed BFS** (web crawler) | `03_01.png` |
-| `04.mp4` | `04.txt` | **Topological Sort**: Directed cycle detection (`DirectedCycle` using `onStack[]` recursion stack); **Depth-First Orders** (`DepthFirstOrder`): **reverse postorder** of a DAG is a valid topological sort! | `04_01.png` |
-| `05.mp4` | `05.txt` | **Strong Components (Kosaraju-Sharir Algorithm)**: Mutual reachability equivalence classes ($v \leftrightarrow w$); kernel DAG of strong components; two-pass $\Theta(V + E)$ algorithm: (1) compute reverse postorder of $G^R$, (2) run DFS on $G$ visiting vertices in that order | `05_01.png`, `05_02.png`, `Interview Questions - Directed Graphs.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to Digraphs**: Indegree, outdegree, directed paths/cycles; applications (road networks, food webs, control-flow graphs, dependency resolution, WordNet) | `01_01.png` |
+| `02.mp4` | **Digraph API**: `Digraph(int V)`, `addEdge(v, w)`, `adj(v)`, `reverse()` | `02_01.png` |
+| `03.mp4` | **Digraph Search**: Reachability via Directed DFS (mark-and-sweep garbage collection, program control-flow analysis) & **Multi-Source Shortest Paths via Directed BFS** (web crawler) | `03_01.png` |
+| `04.mp4` | **Topological Sort**: Directed cycle detection (`DirectedCycle` using `onStack[]` recursion stack); **Depth-First Orders** (`DepthFirstOrder`): **reverse postorder** of a DAG is a valid topological sort! | `04_01.png` |
+| `05.mp4` | **Strong Components (Kosaraju-Sharir Algorithm)**: Mutual reachability equivalence classes ($v \leftrightarrow w$); kernel DAG of strong components; two-pass $\Theta(V + E)$ algorithm: (1) compute reverse postorder of $G^R$, (2) run DFS on $G$ visiting vertices in that order | `05_01.png`<br>`05_02.png`<br>`Interview...png` |
 
 ---
 
@@ -60,7 +62,7 @@ Extends graph traversal to directed graphs (`Digraph`), directed acyclic graphs 
 
 ## 2. Programming Assignment: WordNet
 
-- **Assignment Directory**: [../../Assignments/w07/](../../Assignments/w07/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w07/](../../Assignments/w07/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w07/README.md) | [FAQ_WordNet.md](../../Assignments/w07/FAQ_WordNet.md)
 - **Starter Archive**: `wordnet.zip`
 

@@ -3,25 +3,27 @@
 - **Course**: [Algorithms, Part I](../../README.md) — Princeton University (Coursera)
 - **Week**: 2 of 6 (Part I)
 - **Topics**: Fundamental Collections (`Stacks`, `Queues`, `Bags`, `Generics`, `Iterators`) & Elementary Sorting (`Selection`, `Insertion`, `Shellsort`, `Shuffling`, `Convex Hull`)
-- **Programming Assignment**: [Deques and Randomized Queues](../../Assignments/w02/) (`Assign -> ../../Algo_Assign/w2`)
+- **Programming Assignment**: [Deques and Randomized Queues](../../Assignments/w02/README.md)
 - **Final Score**: **100 / 100** (Correctness: `43/43`, Memory: `114/114`, Timing: `193/193`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../w01/README.md#asymptotic-notation-reference).
+
 ### 1.1 Module 01 — Stacks and Queues (`01 - Stacks and Queues/`)
 
 Covers linked-list vs. resizing-array implementations of fundamental LIFO/FIFO collections, amortized analysis, parameterization (generics), and the `Iterable` / `Iterator` design pattern.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Stacks**: API, singly linked-list implementation ($O(1)$ worst-case time, 40 bytes/node in 64-bit Java), fixed-capacity array implementation | `01_02_Stack_Impl_Single_Linked_List.png`, `01_02_Stack_Impl_Array.png` |
-| `02.mp4` | `02.txt` | **Resizing Arrays**: Repeated doubling when full (`2 * cap`), halving at **one-quarter full** (`sz == cap / 4` $\rightarrow$ `cap / 2`) to avoid thrashing; $O(1)$ amortized cost; avoiding reference **loitering** (`s[n] = null`) | `02_01.png` |
-| `03.mp4` | `03.txt` | **Queues**: FIFO linked-list (`first` and `last` pointers) & circular resizing array (`head` and `tail` modulo capacity) | `03_01.png`, `03_02.png` |
-| `04.mp4` | `04.txt` | **Generics**: Parameterized types `<Item>`, Java's covariant array prohibition (`(Item[]) new Object[cap]`), autoboxing overhead | `04_01_Generic_Stack_Parameterized.png`, `04_02_Generic_Stack_with_Array_Impl.png` |
-| `05.mp4` | `05.txt` | **Iterators**: `Iterable<Item>` and `Iterator<Item>` (`hasNext()`, `next()`), `Bag` data structure | `05_01_Iter_LinkedList.png`, `05_02_Iter_Array.png` |
-| `06.mp4` | `06.txt` | **Applications**: Dijkstra's two-stack arithmetic expression evaluator, JVM stack frames | `06_01a.png`, `TODO_Interview_Questions.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Stacks**: API, singly linked-list implementation ($O(1)$ worst-case time, 40 bytes/node in 64-bit Java), fixed-capacity array implementation | `01_02...List.png`<br>`01_02...Array.png` |
+| `02.mp4` | **Resizing Arrays**: Repeated doubling when full (`2 * cap`), halving at **one-quarter full** (`sz == cap / 4` → `cap / 2`) to avoid thrashing; $O(1)$ amortized cost; avoiding reference **loitering** (`s[n] = null`) | `02_01.png` |
+| `03.mp4` | **Queues**: FIFO linked-list (`first` and `last` pointers) & circular resizing array (`head` and `tail` modulo capacity) | `03_01.png`<br>`03_02.png` |
+| `04.mp4` | **Generics**: Parameterized types `<Item>`, Java's covariant array prohibition (`(Item[]) new Object[cap]`), autoboxing overhead | `04_01...png`<br>`04_02...png` |
+| `05.mp4` | **Iterators**: `Iterable<Item>` and `Iterator<Item>` (`hasNext()`, `next()`), `Bag` data structure | `05_01...png`<br>`05_02...png` |
+| `06.mp4` | **Applications**: Dijkstra's two-stack arithmetic expression evaluator, JVM stack frames | `06_01a.png`<br>`TODO...png` |
 
 ---
 
@@ -29,14 +31,14 @@ Covers linked-list vs. resizing-array implementations of fundamental LIFO/FIFO c
 
 Introduces total orders, `Comparable<Item>` callbacks, loop invariants, elementary sorting algorithms, Knuth shuffling, and Graham scan for the Convex Hull.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Rules of the Game**: Callbacks via `Comparable.compareTo()`, total order axioms (antisymmetry, transitivity, totality), `less()` and `exch()` abstractions | `01-03_Total_Order.png`, `01-06_Sorting_Abstractions_less_exch.png` |
-| `02.mp4` | `02.txt` | **Selection Sort**: Always $\sim N^2 / 2$ compares and exactly $N$ exchanges regardless of input order | `02_01a_SelectSort_Invariants.png`, `02_02d_SelectSort_Analysis.png` |
-| `03.mp4` | `03.txt` | **Insertion Sort**: $\sim N^2 / 4$ compares/exchanges on average; $N - 1$ compares and $0$ exchanges on sorted input; linear time $O(N + k)$ on partially sorted arrays with $k$ inversions | `03_01a_InsertSort_Invariants.png`, `03_01f_InsertSort_Partial_Order.png` |
-| `04.mp4` | `04.txt` | **Shellsort**: $h$-sorting via stride insertion sort; Knuth's $3x + 1$ increment sequence ($1, 4, 13, 40, \dots$) gives $O(N^{3/2})$ worst-case and $\sim N (\lg N)^2$ in practice | `04_01a_ShellSort_Overview.png`, `04_01e_ShellSort_Impl.png` |
-| `05.mp4` | `05.txt` | **Shuffling**: **Knuth (Fisher-Yates) Shuffle** in $\Theta(N)$ time by swapping `i` with uniform random integer in $[0, i]$ (or $[i, n-1]$) | `05_01c_Shuffling_Impl.png`, `05_01d_Shuffling_War_Story.png` |
-| `06.mp4` | `06.txt` | **Convex Hull (Graham Scan)**: Sort points by lowest $y$-coordinate, sort by polar angle, push onto stack using counterclockwise (`ccw`) signed-area determinant | `06_02c_ConvexHull_ccw_Impl.png`, `06_03a_ConvexHull_Impl.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Rules of the Game**: Callbacks via `Comparable.compareTo()`, total order axioms (antisymmetry, transitivity, totality), `less()` and `exch()` abstractions | `01-03...png`<br>`01-06...png` |
+| `02.mp4` | **Selection Sort**: Always $\sim N^2 / 2$ compares and exactly $N$ exchanges regardless of input order | `02_01a...png`<br>`02_02d...png` |
+| `03.mp4` | **Insertion Sort**: $\sim N^2 / 4$ compares/exchanges on average; $N - 1$ compares and $0$ exchanges on sorted input; linear time $O(N + k)$ on partially sorted arrays with $k$ inversions | `03_01a...png`<br>`03_01f...png` |
+| `04.mp4` | **Shellsort**: $h$-sorting via stride insertion sort; Knuth's $3x + 1$ increment sequence ($1, 4, 13, 40, \dots$) gives $O(N^{3/2})$ worst-case and $\sim N (\lg N)^2$ in practice | `04_01a...png`<br>`04_01e...png` |
+| `05.mp4` | **Shuffling**: **Knuth (Fisher-Yates) Shuffle** in $\Theta(N)$ time by swapping `i` with uniform random integer in $[0, i]$ (or $[i, n-1]$) | `05_01c...png`<br>`05_01d...png` |
+| `06.mp4` | **Convex Hull (Graham Scan)**: Sort points by lowest $y$-coordinate, sort by polar angle, push onto stack using counterclockwise (`ccw`) signed-area determinant | `06_02c...png`<br>`06_03a...png` |
 
 ---
 
@@ -55,7 +57,7 @@ Introduces total orders, `Comparable<Item>` callbacks, loop invariants, elementa
 
 ## 2. Programming Assignment: Deques and Randomized Queues
 
-- **Assignment Directory**: [../../Assignments/w02/](../../Assignments/w02/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w02/](../../Assignments/w02/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w02/README.md) | [FAQ_Queues.md](../../Assignments/w02/FAQ_Queues.md)
 
 ### 2.1 Problem Statement & Required APIs
@@ -63,11 +65,11 @@ Introduces total orders, `Comparable<Item>` callbacks, loop invariants, elementa
 Implement two generic, iterable collection data types from scratch (without using `java.util.*` collections or `algs4` collections) and a client program:
 
 1. **`Deque<Item>`** (Double-ended queue):
-   - Must support `addFirst`, `addLast`, `removeFirst`, `removeLast`, `isEmpty`, `size` in **$O(1)$ worst-case time**.
+   - Must support `addFirst`, `addLast`, `removeFirst`, `removeLast`, `isEmpty`, `size` in $O(1)$ **worst-case time**.
    - Memory: at most $48n + 192$ bytes for $n$ items.
 2. **`RandomizedQueue<Item>`**:
    - Items removed (`dequeue()`) or sampled (`sample()`) are chosen **uniformly at random**.
-   - Must support all non-iterator operations in **$O(1)$ amortized time**.
+   - Must support all non-iterator operations in $O(1)$ **amortized time**.
    - `iterator()` must return an **independent** random-order iterator in $O(n)$ construction time and $O(1)$ worst-case `next()`/`hasNext()`.
 3. **`Permutation` client**:
    - Takes command-line integer $k$, reads strings from `StdIn`, and prints exactly $k$ of them uniformly at random without replacement.
@@ -97,9 +99,9 @@ Implement two generic, iterable collection data types from scratch (without usin
    - **Unit Testing**: Comprehensive `main()` test suite (`assertInsertFirstEmptyDeque`, `assertRmFirstFromSingletonDeque`, `assertAddMultiInsertFirstEmptyDeque`, `assertRmLastFromDeque`, `assertOneToN`).
 2. **[RandomizedQueue.java](../../Assignments/w02/Queues/src/RandomizedQueue.java)** (247 lines):
    - **Data Structure**: Resizing array `Item[] q` (initial `cap = 4`) with `int sz`.
-   - **$O(1)$ Random Dequeue Trick**: Instead of shifting elements or maintaining circular `head`/`tail` indices, `dequeue()` selects `int ix = StdRandom.uniform(this.sz)`, saves `q[ix]`, and calls `swap(ix)` which overwrites `q[ix] = q[sz - 1]`, nulls `q[sz - 1] = null` (preventing loitering), and decrements `sz`.
+   - $O(1)$ **Random Dequeue Trick**: Instead of shifting elements or maintaining circular `head`/`tail` indices, `dequeue()` selects `int ix = StdRandom.uniform(this.sz)`, saves `q[ix]`, and calls `swap(ix)` which overwrites `q[ix] = q[sz - 1]`, nulls `q[sz - 1] = null` (preventing loitering), and decrements `sz`.
    - **Amortized Resizing**: Doubles capacity (`resize(2 * cap)`) when `sz == cap`, and halves capacity (`resize(cap / 2)`) when `sz == cap / 4` (with guard `if (newCap == 0) return;`).
-   - **Independent Random Iterator**: `QueueIterator` allocates `int[] ixes = new int[sz]` ($0 \dots sz - 1$) and calls `StdRandom.shuffle(ixes)` on construction, so multiple concurrent iterators traverse `q` in independent random orders without mutating `q`.
+   - **Independent Random Iterator**: `QueueIterator` allocates `int[] ixes = new int[sz]` ($0 \dots \text{sz} - 1$) and calls `StdRandom.shuffle(ixes)` on construction, so multiple concurrent iterators traverse `q` in independent random orders without mutating `q`.
 3. **[Permutation.java](../../Assignments/w02/Queues/src/Permutation.java)** (38 lines):
    - Reads tokens from `StdIn` into `RandomizedQueue<String>` and dequeues $k$ times.
 4. **Experimental / Intermediate Files**:
@@ -131,5 +133,5 @@ Your `notes.org` (15,069 lines) records a rich debugging journey across 4 days (
 2. **`RandomizedQueue<T>` in Rust**:
    - Backing store: `Vec<T>` (or `Box<[MaybeUninit<T>]>` if manually managing doubling/halving at $1/4$ capacity).
    - Note that `Vec::swap_remove(ix)` in Rust's `std::vec::Vec` implements **the exact swap-with-last algorithm** (`q[ix] = q[sz - 1]; sz--`) you wrote in `RandomizedQueue.java`!
-3. **`Permutation` Bonus (Reservoir Sampling in $O(k)$ Memory)**:
+3. **`Permutation` Bonus** (Reservoir Sampling in $O(k)$ Memory):
    - While enqueuing all $N$ strings achieves 100%, in Rust you can also implement **Knuth's Reservoir Sampling**: keep a `RandomizedQueue` of max size $k$; for the $i$-th token read ($i > k$), replace a random item in the queue with probability $k / i$.

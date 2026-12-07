@@ -3,22 +3,24 @@
 - **Course**: [Algorithms, Part I](../../README.md) — Princeton University (Coursera)
 - **Week**: 5 of 6 (Part I)
 - **Topics**: Balanced Search Trees (`2-3 Search Trees`, `Left-Leaning Red-Black BSTs`, `B-Trees`) & Geometric Search (`1D Range Search`, `Sweep-Line Orthogonal Segment Intersection`, `Kd-Trees`, `Interval Search Trees`, `Rectangle Intersection`)
-- **Programming Assignment**: [Kd-Trees](../../Assignments/w05/) (`Assign -> ../../Algo_Assign/w5`)
+- **Programming Assignment**: [Kd-Trees](../../Assignments/w05/README.md)
 - **Final Score**: **100 / 100** (Correctness: `35/35`, Memory: `16/16`, Timing: `42/42`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../w01/README.md#asymptotic-notation-reference).
+
 ### 1.1 Module 01 — Balanced Search Trees (`01 - Balanced Search Trees/`)
 
 Eliminates the $O(N)$ worst-case height of standard BSTs by guaranteeing $\Theta(\lg N)$ height for all insertion/search sequences.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **2-3 Search Trees**: Perfect balance invariant (every root-to-null path has equal length); 2-nodes (1 key, 2 children) and 3-nodes (2 keys, 3 children); bottom-up insertion via temporary 4-node splitting; height between $\log_3 N \approx 0.631 \lg N$ and $\lg N$ | `01_01a.png`, `01_01b.png` |
-| `02.mp4` | `02.txt` | **Left-Leaning Red-Black BSTs (LLRB)**: 1-to-1 isometric encoding of 2-3 trees as standard BSTs with red internal left links representing 3-nodes; three local operations (`rotateLeft`, `rotateRight`, `flipColors`) maintain invariants in $O(1)$ per level; height $\le 2 \lg N$ in worst case ($\approx 1.00 \lg N$ average) | `02_01a.png`, `02_01b.png`, `02_01c.png`, `02_01d.png` |
-| `03.mp4` | `03.txt` | **B-Trees**: Generalizing 2-3 trees to $M$-way search trees ($M/2$ to $M-1$ keys per page node) to minimize disk/SSD I/O probes ($\le \log_{M/2} N \approx 4$ probes for billions of keys when $M = 1024$) | `03_01.png`, `Interview Questions Balanced Search Trees (ungraded) Coursera.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **2-3 Search Trees**: Perfect balance invariant (every root-to-null path has equal length); 2-nodes (1 key, 2 children) and 3-nodes (2 keys, 3 children); bottom-up insertion via temporary 4-node splitting; height between $\log_3 N \approx 0.631 \lg N$ and $\lg N$ | `01_01a.png`<br>`01_01b.png` |
+| `02.mp4` | **Left-Leaning Red-Black BSTs (LLRB)**: 1-to-1 isometric encoding of 2-3 trees as standard BSTs with red internal left links representing 3-nodes; three local operations (`rotateLeft`, `rotateRight`, `flipColors`) maintain invariants in $O(1)$ per level; height $\le 2 \lg N$ in worst case ($\approx 1.00 \lg N$ average) | `02_01a.png`<br>`02_01b.png`<br>`02_01c.png`<br>`02_01d.png` |
+| `03.mp4` | **B-Trees**: Generalizing 2-3 trees to $M$-way search trees ($M/2$ to $M-1$ keys per page node) to minimize disk/SSD I/O probes ($\le \log_{M/2} N \approx 4$ probes for billions of keys when $M = 1024$) | `03_01.png`<br>`Interview...png` |
 
 ---
 
@@ -26,13 +28,13 @@ Eliminates the $O(N)$ worst-case height of standard BSTs by guaranteeing $\Theta
 
 Extends ordered symbol tables to 1D and 2D spatial queries (points, intervals, and axis-aligned rectangles).
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **1D Range Search**: `size(lo, hi)` in $O(\lg N)$ via `rank(hi) - rank(lo) + (contains(hi) ? 1 : 0)`; `range(lo, hi)` in $O(R + \lg N)$ where $R$ is the number of matching keys | `01_01.png` |
-| `02.mp4` | `02.txt` | **Orthogonal Line Segment Intersection**: Bentley-Ottmann **Sweep-Line** algorithm reducing 2D segment intersection from $O(N^2)$ to $O(N \log N + R)$ using a `MinPQ` of $x$-events and a 1D BST of active $y$-coordinates | `02_01.png` |
-| `03.mp4` | `03.txt` | **Kd-Trees (2D Orthogonal Range & Nearest Neighbor)**: Space-partitioning BST alternating vertical ($x$-coordinate) and horizontal ($y$-coordinate) splits; $O(R + \sqrt{N})$ worst-case ($O(R + \log N)$ typical) range search; $O(\log N)$ typical nearest-neighbor search with bounding-box pruning | `03_01a.png`, `03_01b.png`, `03_01c.png` |
-| `04.mp4` | `04.txt` | **Interval Search Trees**: BST keyed on left endpoint `lo`, augmented at each node with the maximum right endpoint `max` in its subtree; $O(\lg N)$ any-intersection query | `04_01.png` |
-| `05.mp4` | `05.txt` | **Orthogonal Rectangle Intersection**: Sweep-line + Interval Search Tree reducing 2D rectangle intersection (VLSI CAD design rule checking) from $O(N^2)$ to $O(N \log N + R \log N)$ | `05_01.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **1D Range Search**: `size(lo, hi)` in $O(\lg N)$ via `rank(hi) - rank(lo) + (contains(hi) ? 1 : 0)`; `range(lo, hi)` in $O(R + \lg N)$ where $R$ is the number of matching keys | `01_01.png` |
+| `02.mp4` | **Orthogonal Line Segment Intersection**: Bentley-Ottmann **Sweep-Line** algorithm reducing 2D segment intersection from $O(N^2)$ to $O(N \log N + R)$ using a `MinPQ` of $x$-events and a 1D BST of active $y$-coordinates | `02_01.png` |
+| `03.mp4` | **Kd-Trees (2D Orthogonal Range & Nearest Neighbor)**: Space-partitioning BST alternating vertical ($x$-coordinate) and horizontal ($y$-coordinate) splits; $O(R + \sqrt{N})$ worst-case ($O(R + \log N)$ typical) range search; $O(\log N)$ typical nearest-neighbor search with bounding-box pruning | `03_01a.png`<br>`03_01b.png`<br>`03_01c.png` |
+| `04.mp4` | **Interval Search Trees**: BST keyed on left endpoint `lo`, augmented at each node with the maximum right endpoint `max` in its subtree; $O(\lg N)$ any-intersection query | `04_01.png` |
+| `05.mp4` | **Orthogonal Rectangle Intersection**: Sweep-line + Interval Search Tree reducing 2D rectangle intersection (VLSI CAD design rule checking) from $O(N^2)$ to $O(N \log N + R \log N)$ | `05_01.png` |
 
 ---
 
@@ -48,7 +50,7 @@ Extends ordered symbol tables to 1D and 2D spatial queries (points, intervals, a
 
 ## 2. Programming Assignment: Kd-Trees
 
-- **Assignment Directory**: [../../Assignments/w05/](../../Assignments/w05/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w05/](../../Assignments/w05/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w05/README.md) | [FAQ_KD_Trees.md](../../Assignments/w05/FAQ_KD_Trees.md)
 - **Starter Archive**: `init_kdtree.zip`
 
@@ -107,7 +109,7 @@ Write a mutable data type representing a set of points in the unit square $[0, 1
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (14,341 lines) and git commits (`4304b84` $\rightarrow$ `d4259a0`) document the progression from **50% $\rightarrow$ 81% $\rightarrow$ 91% $\rightarrow$ 97% $\rightarrow$ 100%**:
+Your `notes.org` (14,341 lines) and git commits (`4304b84` → `d4259a0`) document the progression from **50%** → **81%** → **91%** → **97%** → **100%**:
 
 - **Duplicate Point Handling in `insert` and `contains` (`50%` $\rightarrow$ `81%`)**:
   - Initially, points with an equal $x$-coordinate (on a `VERT` level) but different $y$-coordinate were either dropped as duplicates or sent down the wrong branch between `insert` and `contains`. Enforcing the tie-breaking convention (`cmp < 0` goes left/bottom `lb`; `cmp >= 0` goes right/top `rt`, while only returning early when *both* $x$ and $y$ match) resolved `contains` and `size` failures.
@@ -127,7 +129,7 @@ Your `notes.org` (14,341 lines) and git commits (`4304b84` $\rightarrow$ `d4259a
    - Implement `RectHV { pub xmin: f64, pub ymin: f64, pub xmax: f64, pub ymax: f64 }` with:
      - `contains(&self, p: &Point2D) -> bool`
      - `intersects(&self, that: &RectHV) -> bool`: `self.xmax >= that.xmin && self.ymax >= that.ymin && that.xmax >= self.xmin && that.ymax >= self.ymin`
-     - `distance_squared_to(&self, p: &Point2D) -> f64`: clamping `dx` and `dy` to $0.0$ if inside $[xmin, xmax]$ / $[ymin, ymax]$, returning `dx * dx + dy * dy`.
+     - `distance_squared_to(&self, p: &Point2D) -> f64`: clamping `dx` and `dy` to $0.0$ if inside $[\text{xmin}, \text{xmax}]$ / $[\text{ymin}, \text{ymax}]$, returning `dx * dx + dy * dy`.
 2. **`KdTree` Memory Layout in Rust**:
    - You can use either `Option<Box<Node>>` (idiomatic recursive tree in safe Rust) or an arena `Vec<Node>` with `u32` child indices (which cuts pointer size from 64-bit to 32-bit and improves CPU cache locality during `nearest` traversal!).
    - Also note a minor edge case in `KdTree.java` line 78: `range()` returned `null` when `this.isEmpty()` instead of an empty `Queue<Point2D>`. In Rust, returning `Vec<Point2D>` (`Vec::new()` when empty) naturally avoids `Option` unwrapping for callers.

@@ -3,24 +3,26 @@
 - **Course**: [Algorithms, Part I](../../README.md) — Princeton University (Coursera)
 - **Week**: 3 of 6 (Part I)
 - **Topics**: Divide-and-Conquer Sorting (`Mergesort`, `Bottom-Up Mergesort`, `Sorting Complexity Lower Bound`, `Comparators`, `Stability`, `Quicksort`, `Quickselect`, `3-Way Partitioning`)
-- **Programming Assignment**: [Collinear Points](../../Assignments/w03/) (`Assign -> ../../Algo_Assign/w3`)
+- **Programming Assignment**: [Collinear Points](../../Assignments/w03/README.md)
 - **Final Score**: **100 / 100** (Correctness: `41/41`, Memory: `1/1`, Timing: `41/41`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../w01/README.md#asymptotic-notation-reference).
+
 ### 1.1 Module 01 — Mergesort (`01- Mergesort/`)
 
 Covers recursive top-down and non-recursive bottom-up Mergesort, the information-theoretic $\Omega(N \lg N)$ comparison sorting lower bound, Java's `Comparator` interface, and sorting stability.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Top-Down Mergesort**: Abstract in-place merge with auxiliary array `aux[]`, recurrence $C(N) \le 2 C(N/2) + N \implies \le N \lg N$ compares; practical optimizations (Insertion Sort cutoff for $N \le 7$, early stop if `a[mid] <= a[mid+1]`, eliminating `aux` copy by alternating roles in recursion) | `01_01.png` |
-| `02.mp4` | `02.txt` | **Bottom-Up Mergesort**: Non-recursive pass over subarrays of size $sz = 1, 2, 4, 8, \dots$ in $\Theta(N \lg N)$ time | `02_01.png` |
-| `03.mp4` | `03.txt` | **Sorting Complexity**: Decision tree model ($N!$ leaves $\implies \text{height} \ge \lg(N!) \sim N \lg N$ by Stirling's approximation); Mergesort is asymptotically optimal in compares but not space ($\Theta(N)$ auxiliary space) | `03_01.png` |
-| `04.mp4` | `04.txt` | **Comparators**: Decoupling natural order (`Comparable<T>`) from alternate orderings (`Comparator<T>`); polar-order comparator in Graham scan | `04_01.png` |
-| `05.mp4` | `05.txt` | **Stability**: Preserving relative order of items with equal keys; why Insertion Sort and Mergesort are **stable** (never move equal keys past each other), while Selection Sort, Shellsort, and standard Quicksort are **unstable** | `05_01a.png`, `05_01b.png`, `TODO_Interview_Questions_Mergesort.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Top-Down Mergesort**: Abstract in-place merge with auxiliary array `aux[]`, recurrence $C(N) \le 2 C(N/2) + N \implies \le N \lg N$ compares; practical optimizations (Insertion Sort cutoff for $N \le 7$, early stop if `a[mid] <= a[mid+1]`, eliminating `aux` copy by alternating roles in recursion) | `01_01.png` |
+| `02.mp4` | **Bottom-Up Mergesort**: Non-recursive pass over subarrays of size $\text{sz} = 1, 2, 4, 8, \dots$ in $\Theta(N \lg N)$ time | `02_01.png` |
+| `03.mp4` | **Sorting Complexity**: Decision tree model ($N!$ leaves $\implies \text{height} \ge \lg(N!) \sim N \lg N$ by Stirling's approximation); Mergesort is asymptotically optimal in compares but not space ($\Theta(N)$ auxiliary space) | `03_01.png` |
+| `04.mp4` | **Comparators**: Decoupling natural order (`Comparable<T>`) from alternate orderings (`Comparator<T>`); polar-order comparator in Graham scan | `04_01.png` |
+| `05.mp4` | **Stability**: Preserving relative order of items with equal keys; why Insertion Sort and Mergesort are **stable** (never move equal keys past each other), while Selection Sort, Shellsort, and standard Quicksort are **unstable** | `05_01a.png`<br>`05_01b.png`<br>`TODO...png` |
 
 ---
 
@@ -28,12 +30,12 @@ Covers recursive top-down and non-recursive bottom-up Mergesort, the information
 
 Covers Tony Hoare's in-place partitioning algorithm, randomized performance guarantees, linear-time order statistics (Quickselect), Dijkstra's 3-way partitioning for duplicate keys, and engineering system sorts.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Quicksort**: Random shuffle for probabilistic guarantee, 2-way Hoare partitioning (`i` scanning right, `j` scanning left, stop on equal keys!), $\sim 1.39 N \lg N$ average compares vs. $\sim \frac{1}{2} N^2$ worst case; median-of-3 pivot & Insertion Sort cutoff | `01_01.png` |
-| `02.mp4` | `02.txt` | **Selection (Quickselect)**: Finding the $k$-th smallest item in **linear** $\Theta(N)$ average time ($N + N/2 + N/4 + \dots \approx 2N$ compares) by recursing into only one partition | `02_01.png` |
-| `03.mp4` | `03.txt` | **Duplicate Keys (Dijkstra's 3-Way Partitioning)**: Partitioning into `< v`, `== v`, `> v` using pointers `lt`, `i`, `gt`; entropy-optimal $O(N \H)$ time (reduces from $\Theta(N \lg N)$ to $\Theta(N)$ when only a constant number of distinct keys exist) | `03_01.png` |
-| `04.mp4` | `04.txt` | **System Sorts**: Bentley-McIlroy 3-way partitioning (Tukey's ninther), why Java uses dual-pivot Quicksort for primitives and Timsort/Mergesort for objects (stability + cheap reference movement) | `04_01a.png`, `04_01b.png`, `TODO_Interview_Questions_Quicksort.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Quicksort**: Random shuffle for probabilistic guarantee, 2-way Hoare partitioning (`i` scanning right, `j` scanning left, stop on equal keys!), $\sim 1.39 N \lg N$ average compares vs. $\sim \frac{1}{2} N^2$ worst case; median-of-3 pivot & Insertion Sort cutoff | `01_01.png` |
+| `02.mp4` | **Selection (Quickselect)**: Finding the $k$-th smallest item in **linear** $\Theta(N)$ average time ($N + N/2 + N/4 + \dots \approx 2N$ compares) by recursing into only one partition | `02_01.png` |
+| `03.mp4` | **Duplicate Keys (Dijkstra's 3-Way Partitioning)**: Partitioning into `< v`, `== v`, `> v` using pointers `lt`, `i`, `gt`; entropy-optimal $O(N H)$ time (reduces from $\Theta(N \lg N)$ to $\Theta(N)$ when only a constant number of distinct keys exist) | `03_01.png` |
+| `04.mp4` | **System Sorts**: Bentley-McIlroy 3-way partitioning (Tukey's ninther), why Java uses dual-pivot Quicksort for primitives and Timsort/Mergesort for objects (stability + cheap reference movement) | `04_01a.png`<br>`04_01b.png`<br>`TODO...png` |
 
 #### Sorting Algorithms Summary Table
 
@@ -64,7 +66,7 @@ Covers Tony Hoare's in-place partitioning algorithm, randomized performance guar
 
 ## 2. Programming Assignment: Collinear Points
 
-- **Assignment Directory**: [../../Assignments/w03/](../../Assignments/w03/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w03/](../../Assignments/w03/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w03/README.md) | [FAQ_Collinear_Points.md](../../Assignments/w03/FAQ_Collinear_Points.md)
 - **Starter Archive**: `init_collinear.zip`
 
@@ -80,7 +82,7 @@ Given a set of $n$ distinct points in the plane, find every **maximal line segme
    - Examines 4 points at a time in $\Theta(n^4)$ time and $\Theta(n)$ space (assuming no 5 or more points are collinear).
 3. **`FastCollinearPoints`**:
    - For each origin point $p$, sorts the other points according to the slopes they make with $p$; any 3 (or more) adjacent points with equal slope to $p$ are collinear with $p$.
-   - Must run in **$O(n^2 \log n)$ time** and **$\Theta(n)$ space**, returning **only maximal segments** (no subsegments or duplicates even when 5, 6, or more points are collinear).
+   - Must run in $O(n^2 \log n)$ **time** and $\Theta(n)$ **space**, returning **only maximal segments** (no subsegments or duplicates even when 5, 6, or more points are collinear).
 
 ---
 
@@ -127,7 +129,7 @@ Given a set of $n$ distinct points in the plane, find every **maximal line segme
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (15,460 lines) tracks the progression from **48% $\rightarrow$ 70% $\rightarrow$ 90% $\rightarrow$ 92% $\rightarrow$ 88% $\rightarrow$ 100%**:
+Your `notes.org` (15,460 lines) tracks the progression from **48%** → **70%** → **90%** → **92%** → **88%** → **100%**:
 
 - **Null & Duplicate Validation + Defensive Immutability (`48%` $\rightarrow$ `70%`)**:
   - The autograder mutates the caller's `Point[]` array after calling the constructor and mutates the `LineSegment[]` array returned by `segments()`. Cloning `this.points` in the constructor and returning `Arrays.copyOf(this.lSeg, this.numSeg)` in `segments()` passed the immutability checks (`Test 10`).

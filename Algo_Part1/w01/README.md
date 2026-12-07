@@ -3,7 +3,7 @@
 - **Course**: [Algorithms, Part I](../../README.md) — Princeton University (Coursera)
 - **Week**: 1 of 6 (Part I)
 - **Topics**: Dynamic Connectivity (`Union-Find`) & Scientific Performance Analysis (`Analysis of Algorithms`)
-- **Programming Assignment**: [Percolation](../../Assignments/w01/) (`Assign -> ../../Algo_Assign/w1`)
+- **Programming Assignment**: [Percolation](../../Assignments/w01/README.md)
 - **Final Score**: **100 / 100** (Correctness: `33/33`, Memory: `8/8`, Timing: `20/20`)
 
 ---
@@ -16,13 +16,13 @@ Models the **Dynamic Connectivity** problem on $N$ objects ($0 \dots N-1$) suppo
 - `union(p, q)`: connect objects $p$ and $q$.
 - `connected(p, q)` / `find(p)`: test whether $p$ and $q$ are in the same equivalence class (connected component).
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Quiz Captures |
-| :--- | :--- | :--- | :--- |
-| `01_Dynamic_Connectivity.mp4` | `01_Dynamic_Connectivity-subtitle.txt` | Equivalence relations (reflexive, symmetric, transitive), connected components, `UF` API design | `01_quiz_01.png` |
-| `02_Quick_Find.mp4` | `02_Quick_Find-subtitle.txt` | **Quick-Find** (eager approach): flat component ID array `id[]`; $O(1)$ `find`, $\Theta(N)$ `union` ($O(N^2)$ for $N$ unions) | `02_quiz_01.png` |
-| `03_Quick_Union.mp4` | `03_Quick_Union-subtitle.txt` | **Quick-Union** (lazy approach): parent-link forest `id[i]`; worst-case tall trees $O(N)$ per `find`/`union` | `03_quiz_01.png`, `03_quiz_02.png` |
-| `04_Improvments.mp4` | `04_Improvments-subtitle.txt` | **Weighted Quick-Union** (link root of smaller tree to root of larger tree using `sz[]` $\rightarrow$ max depth $\le \lg N$) & **Path Compression** ($\Theta(N + M \lg^* N)$ / inverse Ackermann $\alpha(N)$) | `04_quiz_01a.png`, `04_quiz_01b.png` |
-| `05_Applications.mp4` | `05_Applications-subtitle.txt` | Percolation phase transition ($p^* \approx 0.592746$), Kruskal's MST, image processing, network connectivity | `05_quiz_01.png` |
+| Lecture Video | Core Concepts Covered | Quiz Captures |
+| :--- | :--- | :--- |
+| `01_Dynamic_Connectivity.mp4` | Equivalence relations (reflexive, symmetric, transitive), connected components, `UF` API design | `01...01.png` |
+| `02_Quick_Find.mp4` | **Quick-Find** (eager approach): flat component ID array `id[]`; $O(1)$ `find`, $\Theta(N)$ `union` ($O(N^2)$ for $N$ unions) | `02...01.png` |
+| `03_Quick_Union.mp4` | **Quick-Union** (lazy approach): parent-link forest `id[i]`; worst-case tall trees $O(N)$ per `find`/`union` | `03...01.png`<br>`03...02.png` |
+| `04_Improvments.mp4` | **Weighted Quick-Union** (link root of smaller tree to root of larger tree using `sz[]`; max depth $\le \lg N$) & **Path Compression**: $\Theta(N + M \lg^{\ast} N)$, inverse Ackermann $\alpha(N)$ | `04...01a.png`<br>`04...01b.png` |
+| `05_Applications.mp4` | Percolation phase transition ($p^{\ast} \approx 0.592746$), Kruskal's MST, image processing, network connectivity | `05...01.png` |
 
 #### Union-Find Algorithmic Complexity Summary
 
@@ -39,14 +39,26 @@ Models the **Dynamic Connectivity** problem on $N$ objects ($0 \dots N-1$) suppo
 
 Introduces the scientific method for measuring and predicting program performance and memory footprint.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Quiz Captures |
-| :--- | :--- | :--- | :--- |
-| `01_Intro.mp4` | — | Why analyze algorithms? Predicting performance and comparing competing approaches | `01_quiz_01.png` |
-| `02_Observations.mp4` | `02_Observations-subtitle.txt` | 3-Sum problem ($O(N^3)$ brute force), empirical timing (`Stopwatch`), power-law $T(N) = a N^b$, doubling hypothesis ($\lg(T(2N)/T(N)) = b$) | `02_quiz_01a.png`, `02_quiz_01b.png` |
-| `03_Math_Models.mp4` | `03_Math_Models-subtitle.txt` | Donald Knuth's framework: cost of basic operations $\times$ frequency counts, tilde notation ($\sim f(N)$ drops lower-order terms) | `03_quiz_01.png` |
-| `04_Order_of_Growth_Classifications.mp4` | `04_Order_of_Growth_Classifications-subtitle.txt` | $1, \lg N, N, N \lg N, N^2, N^3, 2^N$; Binary Search ($\Theta(\lg N)$); $O(N^2 \lg N)$ 3-Sum via sorting + binary search | `04_quiz_01.png` |
-| `05_Theory_of_Algorithms.mp4` | `05_Theory_of_Algorithms-subtitle.txt` | Best / Worst / Average case; asymptotic notations: $\Theta$ (tight bound), $O$ (upper bound), $\Omega$ (lower bound) | `05_quiz_01.png` |
-| `06_Memory.mp4` | `06_Memory-subtitle.txt` | 64-bit Java memory model: 16-byte object header, 8-byte references, 8-byte padding alignment, array overhead (24 bytes + elements) | `06_quiz_01.png` |
+| Lecture Video | Core Concepts Covered | Quiz Captures |
+| :--- | :--- | :--- |
+| `01_Intro.mp4` | Why analyze algorithms? Predicting performance and comparing competing approaches | `01...01.png` |
+| `02_Observations.mp4` | 3-Sum problem ($O(N^3)$ brute force), empirical timing (`Stopwatch`), power-law $T(N) = a N^b$, doubling hypothesis ($\lg(T(2N)/T(N)) = b$) | `02...01a.png`<br>`02...01b.png` |
+| `03_Math_Models.mp4` | Donald Knuth's framework: cost of basic operations $\times$ frequency counts, tilde notation ($\sim f(N)$ drops lower-order terms) | `03...01.png` |
+| `04_Order_of_Growth_Classifications.mp4` | $1, \lg N, N, N \lg N, N^2, N^3, 2^N$; Binary Search ($\Theta(\lg N)$); $O(N^2 \lg N)$ 3-Sum via sorting + binary search | `04...01.png` |
+| `05_Theory_of_Algorithms.mp4` | Best / Worst / Average case; asymptotic notations: $\Theta$ (tight bound), $O$ (upper bound), $\Omega$ (lower bound) | `05...01.png` |
+| `06_Memory.mp4` | 64-bit Java memory model: 16-byte object header, 8-byte references, 8-byte padding alignment, array overhead (24 bytes + elements) | `06...01.png` |
+
+#### Asymptotic Notation Reference
+
+| Notation | Name | Definition & Usage |
+| :--- | :--- | :--- |
+| $\sim g(N)$ | **Tilde** | $f(N) \sim g(N) \iff \lim_{N \to \infty} f(N)/g(N) = 1$; keeps the leading term and constant factor, drops lower-order terms (approximate cost model). |
+| $O(g(N))$ | **Big-Oh** | Asymptotic **upper bound**: $\exists\, c > 0, N_0$ such that $f(N) \le c \cdot g(N)$ for all $N \ge N_0$ (worst-case guarantee). |
+| $\Omega(g(N))$ | **Big-Omega** | Asymptotic **lower bound**: $\exists\, c > 0, N_0$ such that $f(N) \ge c \cdot g(N)$ for all $N \ge N_0$ (best-case or problem lower bound). |
+| $\Theta(g(N))$ | **Big-Theta** | Asymptotic **tight bound**: both $O(g(N))$ and $\Omega(g(N))$ (exact order of growth up to constant factors). |
+| $\lg N$ | **Binary Log** | Shorthand for $\log_2 N$. |
+| $\lg^{\ast} N$ | **Iterated Log** | Number of times $\lg$ must be applied to reach $\le 1$ ($\le 5$ for all $N \le 2^{65536}$). |
+| $\alpha(N)$ | **Inverse Ackermann** | Extremely slow-growing function appearing in WQU + path compression ($\le 5$ for all practical $N$). |
 
 ---
 
@@ -63,16 +75,16 @@ Introduces the scientific method for measuring and predicting program performanc
 
 ## 2. Programming Assignment: Percolation
 
-- **Assignment Directory**: [../../Assignments/w01/](../../Assignments/w01/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w01/](../../Assignments/w01/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w01/README.md) | [FAQ_Percolation.md](../../Assignments/w01/FAQ_Percolation.md)
 - **Starter Archive**: `percolation.zip`
 
 ### 2.1 Problem Statement & Required API
 
-Estimate the **percolation threshold** $p^* \approx 0.592746$ of an $n \times n$ grid using **Monte Carlo simulation**:
-- Each site $(row, col)$ with $1 \le row, col \le n$ starts **blocked**.
-- A site is **full** if it is open and connected to an open site in the top row ($row = 1$) via a chain of orthogonally adjacent (up, down, left, right) open sites.
-- The system **percolates** if there is a full site in the bottom row ($row = n$).
+Estimate the **percolation threshold** $p^{\ast} \approx 0.592746$ of an $n \times n$ grid using **Monte Carlo simulation**:
+- Each site $(\text{row}, \text{col})$ with $1 \le \text{row}, \text{col} \le n$ starts **blocked**.
+- A site is **full** if it is open and connected to an open site in the top row ($\text{row} = 1$) via a chain of orthogonally adjacent (up, down, left, right) open sites.
+- The system **percolates** if there is a full site in the bottom row ($\text{row} = n$).
 
 #### Prescribed Public APIs
 
@@ -95,7 +107,7 @@ public class PercolationStats {
 }
 ```
 
-- **Performance Requirement**: Constructor must take $O(n^2)$ time; `open`, `isOpen`, `isFull`, `numberOfOpenSites`, and `percolates` must make a **constant number ($O(1)$) of calls** to union-find methods (`union`, `find`, `connected`).
+- **Performance Requirement**: Constructor must take $O(n^2)$ time; `open`, `isOpen`, `isFull`, `numberOfOpenSites`, and `percolates` must make a **constant number** ($O(1)$) **of calls** to union-find methods (`union`, `find`, `connected`).
 
 ---
 
@@ -130,7 +142,7 @@ public class PercolationStats {
    - **Opening a Site**: Validates coordinates via `checkCoord`, flips `site[row - 1][col - 1] = true`, increments `numOpenSites`, and calls `updateUf` (`ufTb.union` + `ufT.union`) for up to 4 open orthogonal neighbors.
 2. **[PercolationStats.java](../../Assignments/w01/percolation/PercolationStats.java)** (86 lines):
    - Runs `trials` independent Monte Carlo simulations in the constructor, recording the threshold fraction `numberOfOpenSites() / (n * n)` in `double[] statOpenSites`.
-   - Computes `mean()`, `stddev()`, `confidenceLo()`, and `confidenceHi()` ($CI_{95} = 1.96$), caching `mu` and `stdev` via `checkPreq()`.
+   - Computes `mean()`, `stddev()`, `confidenceLo()`, and `confidenceHi()` ($\mathrm{CI}_{95} = 1.96$), caching `mu` and `stdev` via `checkPreq()`.
 3. **`TestPercolation.java`** (43 lines — Custom Headless Test Runner):
    - Reads any `res/*.txt` file, opens all listed sites, and asserts `!perc.percolates()` for `*-no.txt`, `greeting57.txt`, and `heart25.txt`, and `perc.percolates()` for all positive test files.
 
@@ -138,7 +150,7 @@ public class PercolationStats {
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (2,873 lines) documents the progression from **83% $\rightarrow$ 90% $\rightarrow$ 100%** and a deep dive into the **Backwash Problem**:
+Your `notes.org` (2,873 lines) documents the progression from **83%** $\rightarrow$ **90%** $\rightarrow$ **100%** and a deep dive into the **Backwash Problem**:
 
 - **The Backwash Problem**:
   - When using a single `WeightedQuickUnionUF` with both a virtual top (`0`) and virtual bottom (`n^2 + 1`), as soon as the system percolates, the virtual top and virtual bottom become connected. Consequently, *any* open site connected to the bottom row (even if isolated from the top) has a path through the virtual bottom site to the virtual top site, causing `isFull()` to return a false positive ("backwash").
@@ -162,4 +174,4 @@ Your `notes.org` (2,873 lines) documents the progression from **83% $\rightarrow
    - Replace Java's `boolean[][] site` (which allocates $n + 1$ heap objects in Java) with a flat 1D `Vec<u8>` of length $n^2$.
    - Implement **both** or choose **Tarjan's single-WQUF + 3-bit canonical root flags (`u8`)** so your Rust `Percolation` uses only a single `WeightedQuickUnionUF` and zero virtual-site edge cases for $n = 1$.
 3. **Automated Cargo Tests**:
-   - Port `TestPercolation.java` into a `#[test]` iterating over all 24 grid files in `Algo_Assign/w1/percolation/res/*.txt`.
+   - Port `TestPercolation.java` into a `#[test]` iterating over all 24 grid files in `Assignments/w01/percolation/res/*.txt`.

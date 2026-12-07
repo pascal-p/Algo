@@ -3,25 +3,27 @@
 - **Course**: [Algorithms, Part II](../../README.md) — Princeton University (Coursera)
 - **Week**: 2 of 6 (Part II — Overall Week 8)
 - **Topics**: Edge-Weighted Graphs (`Greedy MST Cut Property`, `Kruskal's Algorithm`, `Prim's Lazy & Eager Algorithms`) & Edge-Weighted Digraphs (`Shortest-Path Optimality`, `Dijkstra's Algorithm`, `Topological Sort AcyclicSP on DAGs`, `Bellman-Ford & Negative Cycles / Arbitrage`)
-- **Programming Assignment**: [Seam Carving](../../Assignments/w08/) (`Assign -> ../../Assignments/w08/`)
+- **Programming Assignment**: [Seam Carving](../../Assignments/w08/README.md)
 - **Final Score**: **100 / 100** (Correctness: `33/33`, Memory: `6/6`, Timing: `18/17` with bonus — see `Assign2_SeamCarving_2020-06-02.png`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../../Algo_Part1/w01/README.md#asymptotic-notation-reference).
+
 ### 1.1 Module 01 — Minimum Spanning Trees (`01 - Minimum Spanning Trees/`)
 
 Finds a minimum-weight spanning tree ($V - 1$ edges connecting all $V$ vertices with no cycles) in an undirected `EdgeWeightedGraph`.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Introduction to MSTs**: Spanning tree properties, network design, single-link clustering | `01_01.png` |
-| `02.mp4` | `02.txt` | **Greedy Algorithm & Cut Property**: Given any cut partitioning vertices into two sets, the crossing edge of strictly minimum weight is **guaranteed** to belong to the MST | `02_01a.png`, `02_01b.png`, `02_01c.png` |
-| `03.mp4` | `03.txt` | **Edge-Weighted Graph API**: `Edge(int v, int w, double weight)` (`either()`, `other(v)`, `compareTo`) and `EdgeWeightedGraph` (`Bag<Edge>[] adj`) | `03_01.png` |
-| `04.mp4` | `04.txt` | **Kruskal's Algorithm**: Consider edges in ascending weight order via `MinPQ<Edge>`; add edge $v\text{--}w$ unless it creates a cycle (tested in $O(\alpha(V))$ using `UF` from Part I Week 1!). Runs in $O(E \log E)$ time and $O(E + V)$ space | `04_01.png` |
-| `05.mp4` | `05.txt` | **Prim's Algorithm**: Grow a single tree $T$ from vertex 0: **Lazy Prim** ($O(E \log E)$ time, $O(E)$ space using `MinPQ<Edge>`) vs. **Eager Prim** ($O(E \log V)$ time, $O(V)$ space using an indexed priority queue `IndexMinPQ<Double>` keeping only the single shortest crossing edge per non-tree vertex $w$) | `05_01a.png`, `05_02a.png`, `05_03.png` |
-| `06.mp4` | `06.txt` | **MST Context**: Chazelle's $O(E \alpha(E, V))$ deterministic bound, Karger-Klein-Tarjan randomized $O(E)$ linear-time MST, Euclidean MST via 2D Delaunay triangulation, $k$-clustering via stopping Kruskal early | `06_01.png`, `2020-05-26 Interview Questions MST.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Introduction to MSTs**: Spanning tree properties, network design, single-link clustering | `01_01.png` |
+| `02.mp4` | **Greedy Algorithm & Cut Property**: Given any cut partitioning vertices into two sets, the crossing edge of strictly minimum weight is **guaranteed** to belong to the MST | `02_01a.png`<br>`02_01b.png`<br>`02_01c.png` |
+| `03.mp4` | **Edge-Weighted Graph API**: `Edge(int v, int w, double weight)` (`either()`, `other(v)`, `compareTo`) and `EdgeWeightedGraph` (`Bag<Edge>[] adj`) | `03_01.png` |
+| `04.mp4` | **Kruskal's Algorithm**: Consider edges in ascending weight order via `MinPQ<Edge>`; add edge $v\text{–}w$ unless it creates a cycle (tested in $O(\alpha(V))$ using `UF` from Part I Week 1!). Runs in $O(E \log E)$ time and $O(E + V)$ space | `04_01.png` |
+| `05.mp4` | **Prim's Algorithm**: Grow a single tree $T$ from vertex 0: **Lazy Prim** ($O(E \log E)$ time, $O(E)$ space using `MinPQ<Edge>`) vs. **Eager Prim** ($O(E \log V)$ time, $O(V)$ space using an indexed priority queue `IndexMinPQ<Double>` keeping only the single shortest crossing edge per non-tree vertex $w$) | `05_01a.png`<br>`05_02a.png`<br>`05_03.png` |
+| `06.mp4` | **MST Context**: Chazelle's $O(E \alpha(E, V))$ deterministic bound, Karger-Klein-Tarjan randomized $O(E)$ linear-time MST, Euclidean MST via 2D Delaunay triangulation, $k$-clustering via stopping Kruskal early | `06_01.png`<br>`Interview...png` |
 
 ---
 
@@ -29,13 +31,13 @@ Finds a minimum-weight spanning tree ($V - 1$ edges connecting all $V$ vertices 
 
 Solves the single-source shortest-paths problem in an `EdgeWeightedDigraph` via edge relaxation.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Shortest Paths APIs**: `DirectedEdge(v, w, weight)`, `EdgeWeightedDigraph`, shortest-paths tree (`distTo[v]`, `edgeTo[v]`) | `01_01.png` |
-| `02.mp4` | `02.txt` | **Shortest-Path Properties**: **Edge Relaxation** (`if (distTo[w] > distTo[v] + e.weight()) { distTo[w] = distTo[v] + e.weight(); edgeTo[w] = e; }`); optimality conditions | `02_01.png` |
-| `03.mp4` | `03.txt` | **Dijkstra's Algorithm** (non-negative weights): Relax vertices in increasing order of `distTo[v]` using `IndexMinPQ<Double>` (`insert` / `decreaseKey`) in $O(E \log V)$ time | `03_01.png` |
-| `04.mp4` | `04.txt` | **Edge-Weighted DAGs (`AcyclicSP`)**: Relax vertices in **topological order** in **$\Theta(E + V)$ linear time** — handles negative edge weights, Longest Paths (`AcyclicLP` by negating weights) for **Critical Path Method (CPM)** parallel job scheduling, and **Seam Carving**! | `04_01.png` |
-| `05.mp4` | `05.txt` | **Negative Weights (`Bellman-Ford`)**: $V$ passes relaxing all $E$ edges in $O(EV)$ time (or queue-based SPFA keeping only vertices whose `distTo` changed in the previous pass); negative cycle detection for **currency arbitrage** (maximizing $\prod r_{ij}$ by finding a negative cycle in $-\ln r_{ij}$) | `05_01.png`, `2020-05-26 Interview Questions Shortest Paths.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Shortest Paths APIs**: `DirectedEdge(v, w, weight)`, `EdgeWeightedDigraph`, shortest-paths tree (`distTo[v]`, `edgeTo[v]`) | `01_01.png` |
+| `02.mp4` | **Shortest-Path Properties**: **Edge Relaxation** (`if (distTo[w] > distTo[v] + e.weight()) { distTo[w] = distTo[v] + e.weight(); edgeTo[w] = e; }`); optimality conditions | `02_01.png` |
+| `03.mp4` | **Dijkstra's Algorithm** (non-negative weights): Relax vertices in increasing order of `distTo[v]` using `IndexMinPQ<Double>` (`insert` / `decreaseKey`) in $O(E \log V)$ time | `03_01.png` |
+| `04.mp4` | **Edge-Weighted DAGs (`AcyclicSP`)**: Relax vertices in **topological order** in $\Theta(E + V)$ **linear time** — handles negative edge weights, Longest Paths (`AcyclicLP` by negating weights) for **Critical Path Method (CPM)** parallel job scheduling, and **Seam Carving**! | `04_01.png` |
+| `05.mp4` | **Negative Weights (`Bellman-Ford`)**: $V$ passes relaxing all $E$ edges in $O(EV)$ time (or queue-based SPFA keeping only vertices whose `distTo` changed in the previous pass); negative cycle detection for **currency arbitrage** (maximizing $\prod r_{ij}$ by finding a negative cycle in $-\ln r_{ij}$) | `05_01.png`<br>`Interview...png` |
 
 #### Shortest-Paths Algorithms Summary
 
@@ -53,7 +55,7 @@ Solves the single-source shortest-paths problem in an `EdgeWeightedDigraph` via 
 - **Lecture Slides**:
   - `43_Minimum_Spanning_Trees.pdf`
   - `44_Shortest_Paths.pdf`
-- **Supplementary Course Notes (`../../Algorithms - Part 1/Resources/`)**:
+- **Supplementary Course Notes (`../../Algo_Part1/Resources/`)**:
   - `cm16-GreedyGraphs.pdf` — Precept notes on Greedy Graph Algorithms (MST & Shortest Paths)
 - **Interview Questions**:
   - `2020-05-26 Interview Questions MST.png` (Bottleneck minimum spanning tree, Is an edge in a MST, Minimum-weight feedback edge set)
@@ -63,7 +65,7 @@ Solves the single-source shortest-paths problem in an `EdgeWeightedDigraph` via 
 
 ## 2. Programming Assignment: Seam Carving
 
-- **Assignment Directory**: [../../Assignments/w08/](../../Assignments/w08/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w08/](../../Assignments/w08/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w08/README.md) | [FAQ_SeamCarving.md](../../Assignments/w08/FAQ_SeamCarving.md)
 - **Starter Archive**: `seam.zip`
 
@@ -72,12 +74,12 @@ Solves the single-source shortest-paths problem in an `EdgeWeightedDigraph` via 
 **Seam Carving** (Avidan & Shamir) is a content-aware image resizing technique that removes the lowest-energy connected vertical or horizontal path of pixels (a *seam*):
 
 1. **Dual-Gradient Energy Function**:
-   - Border pixels ($x = 0, x = W - 1, y = 0, y = H - 1$) have fixed energy **$1000.0$**.
+   - Border pixels ($x = 0, x = W - 1, y = 0, y = H - 1$) have fixed energy **1000.0**.
    - Interior pixel $(x, y)$ has energy $\sqrt{\Delta_x^2(x, y) + \Delta_y^2(x, y)}$, where:
      $$\Delta_x^2(x, y) = R_x^2 + G_x^2 + B_x^2 \quad\text{between }(x+1, y)\text{ and }(x-1, y)$$
      $$\Delta_y^2(x, y) = R_y^2 + G_y^2 + B_y^2 \quad\text{between }(x, y+1)\text{ and }(x, y-1)$$
 2. **Seam Identification (Shortest Path in an Implicit Acyclic Pixel Grid)**:
-   - A vertical seam is an array of $H$ column indices `seam[0..H-1]` with $|seam[y] - seam[y-1]| \le 1$ minimizing $\sum_{y=0}^{H-1} \text{energy}(seam[y], y)$.
+   - A vertical seam is an array of $H$ column indices `seam[0..H-1]` with $|\text{seam}[y] - \text{seam}[y-1]| \le 1$ minimizing $\sum_{y=0}^{H-1} \text{energy}(\text{seam}[y], y)$.
 3. **Seam Removal**:
    - `removeVerticalSeam(int[] seam)` and `removeHorizontalSeam(int[] seam)` validate the seam and shrink the image dimensions by 1 pixel.
 
@@ -141,4 +143,4 @@ Your `notes.org` (6,682 lines) tracks 12 submissions (`74%` $\rightarrow$ `85%` 
    - Because edges in the vertical pixel DAG **only go from `row` to `row + 1`**, **row-major order (`for row in 0..height-1 { for col in 0..width { ... } }`) is ALREADY a valid topological order!**
    - In Rust, iterating row-by-row directly eliminates `topologicalOrder()`, the `state[]` array, the `Stack`, and recursion stack frames—cutting `find_vertical_seam` time and memory by over $50\%$!
 2. **Testing Against `.printseams.txt` Golden Files in Pure Rust `std`**:
-   - Every `.printseams.txt` file in `Algo_Assign/w8/SeamCarving/res/` contains the exact RGB hex values (`#RRGGBB`) of the input image in its header comments or energy matrix, plus the exact expected vertical and horizontal seam indices and total energy! You can parse these golden text files in Rust `cargo test` with zero external image crates, or include a tiny 30-line PNG/PPM reader.
+   - Every `.printseams.txt` file in `Assignments/w08/SeamCarving/res/` contains the exact RGB hex values (`#RRGGBB`) of the input image in its header comments or energy matrix, plus the exact expected vertical and horizontal seam indices and total energy! You can parse these golden text files in Rust `cargo test` with zero external image crates, or include a tiny 30-line PNG/PPM reader.

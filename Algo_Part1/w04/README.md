@@ -3,23 +3,25 @@
 - **Course**: [Algorithms, Part I](../../README.md) — Princeton University (Coursera)
 - **Week**: 4 of 6 (Part I)
 - **Topics**: Binary Heaps (`Priority Queues`, `Heapsort`, `Event-Driven Simulation`) & Symbol Tables / Binary Search Trees (`Unordered/Ordered ST`, `Binary Search`, `BST Operations`, `Hibbard Deletion`)
-- **Programming Assignment**: [8-Puzzle (Slider Puzzle)](../../Assignments/w04/) (`Assign -> ../../Algo_Assign/w4`)
+- **Programming Assignment**: [8-Puzzle (Slider Puzzle)](../../Assignments/w04/README.md)
 - **Final Score**: **100 / 100** (Correctness: `51/51`, Memory: `11/11`, Timing: `125/125`)
 
 ---
 
 ## 1. Course Curriculum & Lectures
 
+> **Asymptotic notation** ($\sim, O, \Omega, \Theta, \lg$): see [Week 1 Reference](../w01/README.md#asymptotic-notation-reference).
+
 ### 1.1 Module 01 — Priority Queues (`01 - Priority Queues/`)
 
 Generalizes stacks and queues to support removing the **largest** (or **smallest**) key efficiently via complete binary heap-ordered trees.
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **API & Elementary Implementations**: `MaxPQ` / `MinPQ`, unordered array ($O(1)$ insert, $O(N)$ delMax) vs. ordered array ($O(N)$ insert, $O(1)$ delMax); top-$M$ stream filtering in $O(N \lg M)$ time and $O(M)$ space | `01_01.png` |
-| `02.mp4` | `02.txt` | **Binary Heaps**: Complete binary tree stored in 1-indexed array `pq[1..N]` (parent at `k/2`, children at `2k` and `2k+1`); **Peter Principle** bottom-up reheapify (`swim`) in $\le 1 + \lg N$ compares and top-down reheapify (`sink`) in $\le 2 \lg N$ compares; key immutability | `02_01.png`, `02_02.png` |
-| `03.mp4` | `03.txt` | **Heapsort**: Phase 1 bottom-up heap construction (`for (k = N/2; k >= 1; k--) sink(k)`) in **linear** $\le 2N$ compares; Phase 2 sortdown (`exch(1, N--)`, `sink(1)`) in $\le 2 N \lg N$ compares. First **in-place** $O(N \lg N)$ worst-case sort (unstable, poor cache locality) | `03_01.png` |
-| `04.mp4` | `04.txt` | **Event-Driven Simulation**: Hard-disc particle collision simulation (`CollisionSystem`) using a `MinPQ` of future time-ordered collision events instead of discrete time-stepping | `04_01.png`, `Interview Questions Priority Queues Coursera-p1.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **API & Elementary Implementations**: `MaxPQ` / `MinPQ`, unordered array ($O(1)$ insert, $O(N)$ delMax) vs. ordered array ($O(N)$ insert, $O(1)$ delMax); top-$M$ stream filtering in $O(N \lg M)$ time and $O(M)$ space | `01_01.png` |
+| `02.mp4` | **Binary Heaps**: Complete binary tree stored in 1-indexed array `pq[1..N]` (parent at `k/2`, children at `2k` and `2k+1`); **Peter Principle** bottom-up reheapify (`swim`) in $\le 1 + \lg N$ compares and top-down reheapify (`sink`) in $\le 2 \lg N$ compares; key immutability | `02_01.png`<br>`02_02.png` |
+| `03.mp4` | **Heapsort**: Phase 1 bottom-up heap construction (`for (k = N/2; k >= 1; k--) sink(k)`) in **linear** $\le 2N$ compares; Phase 2 sortdown (`exch(1, N--)`, `sink(1)`) in $\le 2 N \lg N$ compares. First **in-place** $O(N \lg N)$ worst-case sort (unstable, poor cache locality) | `03_01.png` |
+| `04.mp4` | **Event-Driven Simulation**: Hard-disc particle collision simulation (`CollisionSystem`) using a `MinPQ` of future time-ordered collision events instead of discrete time-stepping | `04_01.png`<br>`Interview...p1.png` |
 
 ---
 
@@ -27,14 +29,14 @@ Generalizes stacks and queues to support removing the **largest** (or **smallest
 
 Introduces associative key-value lookup tables (`ST<Key, Value>`), ordered symbol table operations, and Binary Search Trees (BSTs).
 
-| Lecture Video | Subtitle Transcript | Core Concepts Covered | Visual Captures |
-| :--- | :--- | :--- | :--- |
-| `01.mp4` | `01.txt` | **Symbol Table API**: `put`, `get`, `delete`, `contains`, `keys`; conventions (no `null` keys/values, `get` returns `null` if absent, `put` overwrites); `equals()` contract & key immutability | `01_01.png` |
-| `02.mp4` | `02.txt` | **Elementary Implementations**: Sequential search in unordered linked list ($O(N)$ search/insert) vs. Binary search in ordered parallel arrays `keys[]`/`vals[]` ($O(\lg N)$ search, $O(N)$ insert due to array shifting) | `02_01.png` |
-| `03.mp4` | `03.txt` | **Ordered Operations**: `min`, `max`, `floor`, `ceiling`, `rank` (number of keys $< k$), `select` ($k$-th smallest key), range count/search `size(lo, hi)` | `03_01.png` |
-| `04.mp4` | `04.txt` | **Binary Search Trees (BSTs)**: Symmetric order invariant (left subtree keys $<$ node key $<$ right subtree keys); recursive `get` and `put`; correspondence with Quicksort partitioning ($\approx 1.39 \lg N$ average depth for random insertions, $O(N)$ worst-case degenerate tree) | `04_01.png` |
-| `05.mp4` | `05.txt` | **Ordered Operations in BSTs**: Computing `floor`, `ceiling`, subtree `count` field for $O(h)$ `rank`/`select`, and in-order traversal (`keys()`) | `05_01a.png`, `05_01b.png` |
-| `06.mp4` | `06.txt` | **Deletion in BSTs**: Lazy tombstone deletion vs. **Hibbard Deletion** (replacing a 2-child node with its in-order successor `min(t.right)`); why repeated asymmetric Hibbard deletions degrade average tree height to $\Theta(\sqrt{N})$ | `06_01a.png`, `Interview Questions Elementary Symbol Tables Coursera-p1.png` |
+| Lecture Video | Core Concepts Covered | Visual Captures |
+| :--- | :--- | :--- |
+| `01.mp4` | **Symbol Table API**: `put`, `get`, `delete`, `contains`, `keys`; conventions (no `null` keys/values, `get` returns `null` if absent, `put` overwrites); `equals()` contract & key immutability | `01_01.png` |
+| `02.mp4` | **Elementary Implementations**: Sequential search in unordered linked list ($O(N)$ search/insert) vs. Binary search in ordered parallel arrays `keys[]`/`vals[]` ($O(\lg N)$ search, $O(N)$ insert due to array shifting) | `02_01.png` |
+| `03.mp4` | **Ordered Operations**: `min`, `max`, `floor`, `ceiling`, `rank` (number of keys $< k$), `select` ($k$-th smallest key), range count/search `size(lo, hi)` | `03_01.png` |
+| `04.mp4` | **Binary Search Trees (BSTs)**: Symmetric order invariant (left subtree keys $<$ node key $<$ right subtree keys); recursive `get` and `put`; correspondence with Quicksort partitioning ($\approx 1.39 \lg N$ average depth for random insertions, $O(N)$ worst-case degenerate tree) | `04_01.png` |
+| `05.mp4` | **Ordered Operations in BSTs**: Computing `floor`, `ceiling`, subtree `count` field for $O(h)$ `rank`/`select`, and in-order traversal (`keys()`) | `05_01a.png`<br>`05_01b.png` |
+| `06.mp4` | **Deletion in BSTs**: Lazy tombstone deletion vs. **Hibbard Deletion** (replacing a 2-child node with its in-order successor `min(t.right)`); why repeated asymmetric Hibbard deletions degrade average tree height to $\Theta(\sqrt{N})$ | `06_01a.png`<br>`Interview...p1.png` |
 
 ---
 
@@ -55,7 +57,7 @@ Introduces associative key-value lookup tables (`ST<Key, Value>`), ordered symbo
 
 ## 2. Programming Assignment: 8-Puzzle (Slider Puzzle)
 
-- **Assignment Directory**: [../../Assignments/w04/](../../Assignments/w04/) (symlinked via `Assignment`)
+- **Assignment Directory**: [../../Assignments/w04/](../../Assignments/w04/)
 - **Official Spec & FAQ**: [README.md](../../Assignments/w04/README.md) | [FAQ_Slider_Puzzle.md](../../Assignments/w04/FAQ_Slider_Puzzle.md)
 - **Starter Archive**: `init_8puzzle.zip`
 
@@ -104,7 +106,7 @@ Solve the $n \times n$ sliding tile puzzle ($2 \le n < 128$, with tiles $1 \dots
 
 1. **[Board.java](../../Assignments/w04/SliderPuzzle/src/Board.java)** (412 lines):
    - **Memory-Compact Representation**: Stores tiles as `private final char[][] tiles` (16-bit unsigned values in Java, supporting up to $n = 128$ since $n^2 = 16,384 < 65,535$). Provides a `public Board(int[][] tiles)` constructor for API compliance and a `private Board(char[][] tiles)` constructor for internal neighbor/twin creation without `int[][]` conversion overhead!
-   - **Eager Invariant Caching**: Computes and caches `hdist = hammingDist()`, `mdist = manhattanDist()`, and `goal = goal()` as `final` fields in the constructor, making `hamming()`, `manhattan()`, and `isGoal()` pure **$O(1)$ field reads**.
+   - **Eager Invariant Caching**: Computes and caches `hdist = hammingDist()`, `mdist = manhattanDist()`, and `goal = goal()` as `final` fields in the constructor, making `hamming()`, `manhattan()`, and `isGoal()` pure $O(1)$ **field reads**.
    - **Deterministic `twin()`**: Exchanges the first tile (`px1 = 1`) and last tile (`px2 = n * n`), advancing `px1++` or decrementing `px2--` if either is the blank tile `0`.
    - **Extensive Unit Tests**: Built-in `main()` running `testEquals()`, `testHamming()`, `testManhattan()`, `testGoal()`, `testNeighbors()`, and `testMyTwin()`.
 2. **[Solver.java](../../Assignments/w04/SliderPuzzle/src/Solver.java)** (129 lines):
@@ -119,7 +121,7 @@ Solve the $n \times n$ sliding tile puzzle ($2 \le n < 128$, with tiles $1 \dots
 
 ## 4. Engineering Notes & Iteration Journey (from `notes.org`)
 
-Your `notes.org` (9,174 lines) and git commits (`d8d352a` $\rightarrow$ `64972b3`) capture the evolution from **42% $\rightarrow$ 63% $\rightarrow$ 98% $\rightarrow$ 100%**:
+Your `notes.org` (9,174 lines) and git commits (`d8d352a` → `64972b3`) capture the evolution from **42%** → **63%** → **98%** → **100%**:
 
 - **Immutability of `twin()` (`42%` $\rightarrow$ `63%`, commit `1fc850a`)**:
   - Initially, `swapTile()` mutated `this.tiles` in place before constructing the twin `Board`, corrupting the original board! Cloning `char[][] ntiles = cpyBoard(this.tiles)` before swapping fixed `Board` immutability.
@@ -136,9 +138,9 @@ Your `notes.org` (9,174 lines) and git commits (`d8d352a` $\rightarrow$ `64972b3
 
 1. **Flat 1D `Vec<u16>` (or `Box<[u16]>`) Board Representation**:
    - In Rust, avoid `Vec<Vec<u16>>` (nested heap allocations). Store `tiles: Box<[u16]>` of length $n^2$, plus `blank_pos: usize`, `manhattan: u32`, `hamming: u32`, and `n: u8`.
-   - Storing `blank_pos` directly in `Board` eliminates the $O(n^2)$ `locateBlank()` scan during `neighbors()`, making neighbor generation and incremental Manhattan updates ($\Delta \text{manhattan} \in \{-1, +1\}$ for the single moved tile!) **$O(1)$ beyond cloning the $n^2$ slice**!
+   - Storing `blank_pos` directly in `Board` eliminates the $O(n^2)$ `locateBlank()` scan during `neighbors()`, making neighbor generation and incremental Manhattan updates ($\Delta \text{manhattan} \in \{-1, +1\}$ for the single moved tile!) $O(1)$ **beyond cloning the** $n^2$ **slice**!
 2. **Parent Pointer Chain Without GC**:
    - In Java, multiple child `SearchNode`s share a reference to their parent `cnode.prev` via GC.
    - In Rust, instead of `Rc<SearchNode>` (heap allocation per node), store explored nodes in a flat arena `nodes: Vec<SearchNode>` where `prev: Option<usize>` is an integer index into `nodes`, and push small `(priority, node_idx)` tuples into `std::collections::BinaryHeap<Reverse<(u32, u32, usize)>>`! This is both 100% safe Rust and dramatically faster and more cache-friendly than `Rc`.
 3. **Automated Cargo Tests**:
-   - Port `PuzzleChecker.java` to run against the `res/puzzle*.txt` suite (whose filenames encode the exact expected move count, e.g. `puzzle27.txt` $\implies 27$ moves, `puzzle*-unsolvable*.txt` $\implies$ `None`!).
+   - Port `PuzzleChecker.java` to run against the `res/puzzle*.txt` suite (whose filenames encode the exact expected move count, e.g., `puzzle27.txt` → 27 moves, `puzzle*-unsolvable*.txt` → `None`).
